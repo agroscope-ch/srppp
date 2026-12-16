@@ -55,6 +55,7 @@ importFrom(dplyr,
   summarise,
   ungroup
 )
+importFrom(lubridate,year)
 importFrom(rlang,
   ":=",
   sym
@@ -72,7 +73,10 @@ importFrom(tibble,
   as_tibble,
   tibble
 )
-importFrom(utils,download.file)
+importFrom(utils,
+  download.file,
+  hasName
+)
 importFrom(xml2,
   "xml_attr<-",
   read_xml,

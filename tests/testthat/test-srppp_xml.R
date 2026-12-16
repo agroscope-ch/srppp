@@ -43,9 +43,10 @@ test_that("We get dm objects with relational integrity from the srppp URL", {
   constraints_test_cur <- dm::dm_examine_constraints(srppp_cur, .progress = FALSE)
 
   # Count the number of keys that failed a constraint check
+  # The current XML file (December 2026) is clean, no leftover parallel imports any more
   n_failed_cur <- constraints_test_cur |>
     filter(!is_key) |>
     nrow()
-  expect_equal(n_failed_cur, 1)
+  expect_equal(n_failed_cur, 0)
 
 })

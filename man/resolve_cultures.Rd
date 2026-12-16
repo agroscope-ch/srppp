@@ -6,7 +6,8 @@
 \usage{
 resolve_cultures(
   dataset,
-  srppp,
+  srppp = NULL,
+  year = "auto",
   culture_column = "culture_de",
   application_area_column = "application_area_de",
   correct_culture_names = TRUE,
@@ -20,8 +21,18 @@ resolved.}
 
 \item{srppp}{An \link{srppp_dm} object. From this object the relations from each
 culture to the leaf cultures (lowest level in the hierarchical tree) are
-used, which are stored as attribute 'culture_leaf_df' of the culture tree,
-which is itself stored as an attribute of the object.}
+used, which are stored as attribute \code{culture_leaf_df} of the culture tree,
+which is itself stored as an attribute of the object.
+If this is set to NULL, the mappings from
+\link[srppphist:srppp_culture_leaf_mappings]{srppphist::srppp_culture_leaf_mappings} are used, with the information
+on the year to use either stemming from the \code{year} argument, or, if that
+is set to 'auto' (default), from the columns 'year' or 'date' in the
+\code{dataset} argument.}
+
+\item{year}{The year to assume for the mapping of cultures to leaf cultures.
+See the argument \code{srppp} for details. If set to 'auto', and no 'year'
+or 'date' column is present in the \code{dataset}, the latest year covered in
+\code{srppphist} is used.}
 
 \item{culture_column}{(Optional) A character string specifying the column in
 the dataset that contains the culture information to be resolved. Defaults
@@ -74,17 +85,6 @@ The result is an expanded dataset that includes an additional column
 (\code{leaf_culture_de}) containing the resolved cultures at their lowest level.
 }
 \examples{
-\donttest{
-library(srppp)
-sr <- try(srppp_dm())
-
-if (inherits(sr, "try-error")) {
-  sr <- system.file("testdata/Daten_Pflanzenschutzmittelverzeichnis_2024-12-16.zip",
-      package = "srppp") |>
-    srppp_xml_get_from_path(from = "2024-12-16") |>
-    srppp_dm()
-}
-
 example_dataset_1 <- data.frame(
   substance_de = c("Spirotetramat", "Spirotetramat", "Spirotetramat", "Spirotetramat"),
   pNbr = c(7839, 7839, 7839, 7839),
@@ -102,41 +102,61 @@ example_dataset_2 <- data.frame(
   culture_de = c("Birne", "Kirschen", "Steinobst", "Kernobst"),
   pest_de = c("Birnblattsauger", "Kirschenfliege", "Blattläuse (Röhrenläuse)", "Spinnmilben"))
 
-resolve_cultures(example_dataset_1, sr)
+# If we do not specify the 'srppp' argument, the mapping from the current year is used
+resolve_cultures(example_dataset_1)
 
-# Here we get NA for the leaf culture of "Kirschen"
-resolve_cultures(example_dataset_2, sr)
+# For the modified dataset, we get NA for the leaf culture of "Kirschen"
+resolve_cultures(example_dataset_2)
+
+\donttest{
+library(srppp)
+sr <- try(srppp_dm())
+
+if (inherits(sr, "try-error")) {
+  sr <- system.file("testdata/Daten_Pflanzenschutzmittelverzeichnis_2024-12-16.zip",
+      package = "srppp") |>
+    srppp_xml_get_from_path(from = "2024-12-16") |>
+    srppp_dm()
+}
 
 # Example showing how cereals "Getreide" are resolved
 example_dataset_3 <- data.frame(
-  substance_de = c("Pirimicarb"),
-  pNbr = c(2210),
-  use_nr = c(3),
-  application_area_de = c("Feldbau"),
-  culture_de = c("Getreide"),
-  pest_de = c("Blattläuse (Röhrenläuse)") )
+  substance_de = "Pirimicarb",
+  pNbr = 2210,
+  use_nr = 3,
+  application_area_de = "Feldbau",
+  culture_de = "Getreide",
+  pest_de = "Blattläuse (Röhrenläuse)")
 
 resolve_cultures(example_dataset_3, sr)
 
 # Example resolving ornamental plants ("Zierpflanzen")
-example_dataset_4 <- data.frame(substance_de = c("Metaldehyd"),
- pNbr = 6142, use_nr = 1, application_area_de = c("Zierpflanzen"),
- culture_de = c("Zierpflanzen allg."), pest_de = c("Ackerschnecken/Deroceras Arten") )
+example_dataset_4 <- data.frame(
+ substance_de = "Metaldehyd",
+ pNbr = 6142L,
+ use_nr = 1L,
+ application_area_de = "Zierpflanzen",
+ culture_de = "Zierpflanzen allg.", 
+ pest_de = "Ackerschnecken/Deroceras Arten")
 
 resolve_cultures(example_dataset_4, sr)
 
 # Illustrate the resolution of the culture "allg."
 example_dataset_5 <- data.frame(
-  substance_de = c("Kupfer (als Oxychlorid)","Metaldehyd","Metaldehyd","Schwefel"),
-  pNbr = c(585,1090,1090,38),
-  use_nr = c(12,4,4,1),
-  application_area_de = c("Weinbau","Obstbau","Obstbau","Beerenbau"),
-  culture_de = c("allg.","allg.","allg.","Brombeere"),
-  pest_de = c("Graufäule (Botrytis cinerea)","Wegschnecken/Arion Arten",
-    "Wegschnecken/Arion Arten","Gallmilben"))
+  substance_de = c("Kupfer (als Oxychlorid)", "Metaldehyd", "Metaldehyd", "Schwefel"),
+  pNbr = c(585, 1090, 1090, 38),
+  use_nr = c(12, 4, 4, 1),
+  application_area_de = c("Weinbau", "Obstbau", "Obstbau", "Beerenbau"),
+  culture_de = c("allg.", "allg.", "allg.", "Brombeere"),
+  pest_de = c("Graufäule (Botrytis cinerea)", "Wegschnecken/Arion Arten",
+    "Wegschnecken/Arion Arten", "Gallmilben"))
 
  resolve_cultures(example_dataset_5, sr, resolve_culture_allg = FALSE)
  resolve_cultures(example_dataset_5, sr)
+ # We can specify an earlier version of the register, but loading srppp_list is slow
+ resolve_cultures(example_dataset_5, srppphist::srppp_list[["2014"]])
+ # We can also simply give the year as an argument or include it in the dataset
+ resolve_cultures(example_dataset_5, year = 2014)
 
 # Illustrate the resolution of "Obstbau allg.", which does not have children in
 # the XML files, but which should have children, because Obstbau allg. is

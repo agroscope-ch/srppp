@@ -1,11 +1,11 @@
 ℹ Testing srppp
 ✔ | F W  S  OK | Context
-✔ |          7 | alternative_products [1.2s]
-✔ |         16 | resolve_cultures
-✔ |          6 | srppp_xml [14.4s]
-✔ |          9 | use_rates [57.7s]
+✔ |          7 | alternative_products [1.4s]
+✔ |         20 | resolve_cultures
+✔ |          6 | srppp_xml [15.5s]
+✔ |          9 | use_rates [13.8s]
 
 ══ Results ═════════════════════════════════════════════════════════════════════
-Duration: 73.5 s
+Duration: 31.3 s
 
-[ FAIL 0 | WARN 0 | SKIP 0 | PASS 38 ]
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 42 ]

@@ -45,7 +45,7 @@ prohibited.
 ## Installation of the latest development code
 
     install.packages("srppp",
-      repos = c("https://agroscope-ch.r-universe.dev", "https://cran.r-project.org"))
+      repos = c("https://agroscope-ch.r-universe.dev", "https://cynkra.r-universe.dev", "https://cran.r-project.org"))
 
 ## Documentation
 
