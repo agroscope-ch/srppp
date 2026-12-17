@@ -195,16 +195,14 @@ resolve_cultures <- function(dataset, srppp = NULL, year = "auto",
     join_by_year <- FALSE
   }
 
-  corrected_cultures <- FALSE
-
   if (correct_culture_names) {
-        culture_leaf_df <- culture_leaf_df |>
+    culture_leaf_df <- culture_leaf_df |>
       mutate(culture_de = case_when(
         str_detect(culture_de, "allg\\.") ~ str_replace(culture_de, "(.*) allg\\.", "allg. \\1"),
         TRUE ~ culture_de
       ) |> trimws())
 
-    # Store original culture names
+    # Store original culture names in the dataset
     original_cultures <- dataset[[culture_column]]
 
     # Reorganization of culture names
@@ -213,20 +211,6 @@ resolve_cultures <- function(dataset, srppp = NULL, year = "auto",
         str_detect(!!sym(culture_column), "allg\\.") ~ str_replace(!!sym(culture_column), "(.*) allg\\.", "allg. \\1"),
         TRUE ~ !!sym(culture_column)
       ) |> trimws())
-
-    # Check if any cultures were corrected
-    corrected_cultures <- any(original_cultures != dataset[[culture_column]])
-
-    if (corrected_cultures) {
-      # Add new column with corrected names
-      dataset[[paste0(culture_column, "_corrected")]] <- dataset[[culture_column]]
-      # Restore original names in the main column
-      dataset[[culture_column]] <- original_cultures
-
-      dataset <- dataset |>
-      mutate(!!sym(culture_column) := !!sym(paste0(culture_column, "_corrected"))) |>
-        select(-all_of(paste0(culture_column, "_corrected")))
-    }
   }
 
   # Index of rows with "allg." in the culture column
