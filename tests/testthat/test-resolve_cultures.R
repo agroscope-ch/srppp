@@ -23,34 +23,35 @@ test_that("Resolving cultures to highest detail works", {
       "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
       "Apfel", "Quitte", "Birne"))
 
-  # Repeat with test without a freshly read register,
-  # but with various ways to implicitly or explicitly specify the year
-  result_1_3 <- resolve_cultures(example_dataset_1)
-  expect_setequal(result_1_3$leaf_culture_de,
-    c("Birne", "Kirsche",
-      "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
-      "Apfel", "Quitte", "Birne"))
-  result_1_4 <- resolve_cultures(example_dataset_1, year = 2014)
-  expect_setequal(result_1_4$leaf_culture_de,
-    c("Birne", "Kirsche",
-      "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
-      "Apfel", "Quitte", "Birne"))
+  if (requireNamespace("srppphist")) {
+    # Repeat with test using srppphist with various ways to specify the year
+    result_1_3 <- resolve_cultures(example_dataset_1)
+    expect_setequal(result_1_3$leaf_culture_de,
+      c("Birne", "Kirsche",
+        "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
+        "Apfel", "Quitte", "Birne"))
+    result_1_4 <- resolve_cultures(example_dataset_1, year = 2014)
+    expect_setequal(result_1_4$leaf_culture_de,
+      c("Birne", "Kirsche",
+        "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
+        "Apfel", "Quitte", "Birne"))
 
-  result_1_5 <- example_dataset_1 |>
-    mutate(date = as.Date("2014-03-03")) |>
-    resolve_cultures()
-  expect_setequal(result_1_5$leaf_culture_de,
-    c("Birne", "Kirsche",
-      "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
-      "Apfel", "Quitte", "Birne"))
+    result_1_5 <- example_dataset_1 |>
+      mutate(date = as.Date("2014-03-03")) |>
+      resolve_cultures()
+    expect_setequal(result_1_5$leaf_culture_de,
+      c("Birne", "Kirsche",
+        "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
+        "Apfel", "Quitte", "Birne"))
 
-  result_1_6 <- example_dataset_1 |>
-    mutate(year = 2014L) |> 
-    resolve_cultures()
-  expect_setequal(result_1_6$leaf_culture_de,
-    c("Birne", "Kirsche",
-      "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
-      "Apfel", "Quitte", "Birne"))
+    result_1_6 <- example_dataset_1 |>
+      mutate(year = 2014L) |> 
+      resolve_cultures()
+    expect_setequal(result_1_6$leaf_culture_de,
+      c("Birne", "Kirsche",
+        "Aprikose", "Kirsche", "Pfirsich / Nektarine", "Pflaume", "Zwetschge",
+        "Apfel", "Quitte", "Birne"))
+  }
 
   # Same as above, but with "Kirschen" instead of "Kirsche"
   example_dataset_2 <- data.frame(

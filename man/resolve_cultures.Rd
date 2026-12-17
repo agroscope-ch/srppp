@@ -23,7 +23,7 @@ resolved.}
 culture to the leaf cultures (lowest level in the hierarchical tree) are
 used, which are stored as attribute \code{culture_leaf_df} of the culture tree,
 which is itself stored as an attribute of the object.
-If this is set to NULL, the mappings from
+If this is set to NULL and \link[srppphist:srppphist]{srppphist} is installed, the mappings from
 \link[srppphist:srppp_culture_leaf_mappings]{srppphist::srppp_culture_leaf_mappings} are used, with the information
 on the year to use either stemming from the \code{year} argument, or, if that
 is set to 'auto' (default), from the columns 'year' or 'date' in the
@@ -102,11 +102,13 @@ example_dataset_2 <- data.frame(
   culture_de = c("Birne", "Kirschen", "Steinobst", "Kernobst"),
   pest_de = c("Birnblattsauger", "Kirschenfliege", "Blattläuse (Röhrenläuse)", "Spinnmilben"))
 
-# If we do not specify the 'srppp' argument, the mapping from the current year is used
-resolve_cultures(example_dataset_1)
-
-# For the modified dataset, we get NA for the leaf culture of "Kirschen"
-resolve_cultures(example_dataset_2)
+if (requireNamespace("srppphist")) {
+  # If we do not specify the 'srppp' argument, the mapping from the current year is used
+  resolve_cultures(example_dataset_1)
+ 
+  # For the modified dataset, we get NA for the leaf culture of "Kirschen"
+  resolve_cultures(example_dataset_2)
+}
 
 \donttest{
 library(srppp)
@@ -151,12 +153,14 @@ example_dataset_5 <- data.frame(
   pest_de = c("Graufäule (Botrytis cinerea)", "Wegschnecken/Arion Arten",
     "Wegschnecken/Arion Arten", "Gallmilben"))
 
- resolve_cultures(example_dataset_5, sr, resolve_culture_allg = FALSE)
- resolve_cultures(example_dataset_5, sr)
- # We can specify an earlier version of the register, but loading srppp_list is slow
- resolve_cultures(example_dataset_5, srppphist::srppp_list[["2014"]])
- # We can also simply give the year as an argument or include it in the dataset
- resolve_cultures(example_dataset_5, year = 2014)
+resolve_cultures(example_dataset_5, sr, resolve_culture_allg = FALSE)
+resolve_cultures(example_dataset_5, sr)
+if (requireNamespace("srppphist")) {
+  # We can specify an earlier version of the register, but loading srppp_list is slow
+  resolve_cultures(example_dataset_5, srppphist::srppp_list[["2014"]])
+  # We can also simply give the year as an argument or include it in the dataset
+  resolve_cultures(example_dataset_5, year = 2014)
+}
 
 # Illustrate the resolution of "Obstbau allg.", which does not have children in
 # the XML files, but which should have children, because Obstbau allg. is
@@ -169,9 +173,9 @@ example_dataset_6 <- data.frame(
   culture_de = c("Obstbau allg."),
   pest_de = c("Wühl- oder Schermaus") )
 
- resolve_cultures(example_dataset_6, sr,
-   correct_culture_names = FALSE)
- resolve_cultures(example_dataset_6, sr,
-   correct_culture_names = TRUE)
+resolve_cultures(example_dataset_6, sr,
+  correct_culture_names = FALSE)
+resolve_cultures(example_dataset_6, sr,
+  correct_culture_names = TRUE)
 }
 }
