@@ -38,8 +38,8 @@ Description: Generate data objects from XML versions of the Swiss
   source, and a reference to the official register has to be made; Commercial
   use of the data without consent of the BLV is prohibited.
 Depends: R (>= 4.1.0)
-Imports: dm (>= 1.1.2.9025), xml2, tibble, stringr, dplyr, cli, data.tree, rlang, rvest, lubridate
-Suggests: knitr, rmarkdown, here, DiagrammeR, DiagrammeRsvg,
+Imports: dm, xml2, tibble, stringr, dplyr, cli, data.tree, rlang, rvest, lubridate
+Suggests: knitr, rmarkdown, here, DiagrammeR (<= 1.0.11), DiagrammeRsvg,
   testthat (>= 3.0.0), parallel, waldo, srppphist (>= 2.0.6)
 BugReports: https://github.com/agroscope-ch/srppp/issues
 URL: https://agroscope-ch.github.io/srppp/
