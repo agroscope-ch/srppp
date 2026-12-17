@@ -37,14 +37,14 @@ srppp$categories |>
 
 | category_de                             |   n |
 |:----------------------------------------|----:|
-| Akarizid                                | 119 |
-| Bakterizid                              |  26 |
+| Akarizid                                | 101 |
+| Bakterizid                              |  22 |
 | Desinfektionsmittel                     |   3 |
-| Fungizid                                | 263 |
-| Herbizid                                | 316 |
-| Insektizid                              | 154 |
+| Fungizid                                | 251 |
+| Herbizid                                | 297 |
+| Insektizid                              | 138 |
 | Lebende Organismen (Bakterien)          |   2 |
-| Lebende Organismen (Insekten)           | 115 |
+| Lebende Organismen (Insekten)           | 116 |
 | Lebende Organismen (Insektenviren)      |  10 |
 | Lebende Organismen (Milben)             |  30 |
 | Lebende Organismen (Nematoden)          |  23 |
@@ -54,12 +54,12 @@ srppp$categories |>
 | Molluskizid                             |  31 |
 | Nematizid                               |   2 |
 | Pheromon                                |  30 |
-| Phytoregulator                          |  72 |
+| Phytoregulator                          |  69 |
 | Rodentizid                              |   9 |
 | Saatbeizmittel                          |  27 |
 | Stimulator der natürlichen Abwehrkräfte |   4 |
 | Virizid                                 |   2 |
-| Vorratsschutzmittel                     |  19 |
+| Vorratsschutzmittel                     |  20 |
 | Wildabhaltemittel                       |   5 |
 | Wundverschlussmittel                    |   1 |
 | Zusatzstoffe                            |  39 |
@@ -176,7 +176,6 @@ srppp$products |>
 | Fettsäuren C7-C18 und ungesättigte C18-Kaliumsalze |
 | Flonicamid |
 | Gamma Butyrolacton |
-| Glutaraldehyd |
 | Heterorhabditis bacteriophora |
 | Heterorhabditis downesi |
 | Hexythiazox |
@@ -263,6 +262,7 @@ srppp$products |>
 | Aureobasidium pullulans |
 | Azoxystrobin |
 | Bacillus amyloliquefaciens |
+| Bacillus amyloliquefaciens Stamm FZB24 |
 | Bacillus amyloliquefaciens Stamm MBI 600 |
 | Benalaxyl-M |
 | Benzolsulfonsäure |
@@ -294,6 +294,7 @@ srppp$products |>
 | Estragol |
 | Ethylenediamine, ethoxylated and propoxylated |
 | Fenhexamid |
+| Fenpicoxamid |
 | Fenpropidin |
 | Fenpyrazamin |
 | Fluazinam |
@@ -356,7 +357,7 @@ srppp$products |>
 | Schachtelhalmextrakt |
 | Schwefel |
 | Schwefelkalk (Calciumpolysulfid) |
-| Sipernat 50 S |
+| Siliciumdioxid |
 | Solvent Naphtha |
 | Solvent naphtha (petroleum), heavy arom.; Kerosine - unspecified |
 | Spiroxamine |
@@ -411,6 +412,7 @@ kable(microorganism_ingredients)
 | pk | substance_de |
 |:---|:---|
 | FE5D35CF-4666-45ED-8DB0-2A706C16A915 | Bacillus amyloliquefaciens |
+| 786D095D-366F-4B3E-ACF4-42139628C5F1 | Bacillus amyloliquefaciens Stamm FZB24 |
 | DE9DB824-9848-4F67-863A-57A1CC8093E4 | Bacillus amyloliquefaciens Stamm MBI 600 |
 | 38DDF6FB-43AF-4714-A033-253772A2C0F4 | Bacillus amyloliquefaciens ssp. plantarum |
 | 81B16349-4F96-475A-9727-5201CB70BD7D | Bacillus thuringiensis subsp. Kurstaki Stamm EG2348 |
@@ -496,7 +498,7 @@ kable(additional_products_containing_microorganisms)
 
 ## Summary
 
-In summary, out of 1739 products, there are 21 in the microorganism
+In summary, out of 1635 products, there are 21 in the microorganism
 categories as shown above, and 49 products in the insecticide and
 fungicide categories which contain an active substance that has a name
 that contains one of the microorganism genus names listed above.

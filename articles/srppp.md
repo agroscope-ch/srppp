@@ -62,7 +62,7 @@ At the bottom of the table hierarchy, there is the list of substances.
 For each substance, there is a primary key `pk`, a chemical name based
 on [IUPAC nomenclature](https://iupac.org/what-we-do/nomenclature/), and
 substance names in three of the four official languages of Switzerland.
-The first four entries out of 452 are shown below.
+The first four entries out of 466 are shown below.
 
 ``` r
 
@@ -76,9 +76,9 @@ example_register$substances |>
 | pk | iupac | substance_de | substance_fr | substance_it |
 |:---|:---|:---|:---|:---|
 | 0A7BFE30-AC31-4326-9CF4-8A93ED26D3AB | (E)-8-dodecen-1-yl acetate | (E)-8-Dodecen-1-yl acetat | (E)-8-dodecen-1-yl acetate | (E)-8-dodecen-1-yl acetate |
+| 4753372E-F32D-4484-960F-03CF80C2D06C | (E,E)-8,10-Dodecadien-1-ol | (E,E)-8,10-Dodecadien-1-ol | (E,E)-8,10-dodecadien-1-ol | (E,E)-8,10-dodecadien-1-ol |
 | 96054844-EF1E-4817-BD0D-A196D2CD8A24 | (E,Z)-2,13-octadecadien-1-yl acetate | (E,Z)-2,13-Octadecadien-1-yl acetat | (E,Z)-2,13-Octadecadien-1-yl acétate | (E,Z)-2,13-Octadecadien-1-yl acetato |
 | CC42B743-0C24-4493-AE64-7EAA3BB04EFD | (E,Z)-3,13-octadecadien-1-yl acetate | (E,Z)-3,13-Octadecadien-1-yl acetat | (E,Z)-3,13-Octadecadien-1-yl acétate | (E,Z)-3,13-Octadecadien-1-yl acetato |
-| DC2C6844-BE99-4B8A-B066-A09B030A7461 | (E,Z)-3,8-tetradecadien-1-yl acetate | (E,Z)-3,8-Tetradecadien-1-yl acetat | (E,Z)-3,8-Tetradecadien-1-yl acetate | (E,Z)-3,8-Tetradecadien-1-yl acetate |
 
 ## Products
 
@@ -132,8 +132,8 @@ example_register$ingredients |>
 
 | type                |   n |
 |:--------------------|----:|
-| ACTIVE_INGREDIENT   | 326 |
-| ADDITIVE_TO_DECLARE | 119 |
+| ACTIVE_INGREDIENT   | 324 |
+| ADDITIVE_TO_DECLARE | 133 |
 | SAFENER             |   5 |
 | SYNERGIST           |   2 |
 
@@ -220,14 +220,14 @@ example_register$products |>
 | pNbr | wNbr | name | exhaustionDeadline | soldoutDeadline | isSalePermission | permission_holder |
 |---:|:---|:---|:---|:---|:---|:---|
 | 2055 | 1840 | Misto 20 | 2028-02-10 | 2027-02-10 | FALSE | CB0F961F-AEC2-4327-94E5-07ACBFFA38AF |
-| 4163 | 4309 | Volpan | 2026-10-31 | 2025-10-31 | FALSE | 018C0DAB-6CB8-4F46-B684-4F59117A4F6A |
-| 4163 | 4309-1 | MIOPLANT Windenvertilger | 2026-10-31 | 2025-10-31 | TRUE | 018C0DAB-6CB8-4F46-B684-4F59117A4F6A |
 | 4556 | 4479 | Banol M | 2027-06-03 | 2026-06-03 | FALSE | 9B3D97EE-DBF8-4DBD-AE4E-E23726022A85 |
 | 4556 | 4479-1 | Rumex contra | 2027-06-03 | 2026-06-03 | TRUE | DCE9B84C-BFF6-40E0-8DED-B0FDAF578D82 |
 | 4556 | 4479-2 | Anti-Rumex Red | 2027-06-03 | 2026-06-03 | TRUE | 17486103-B818-49E6-9667-AF90F13F5CC0 |
+| 4557 | 4480 | Phenmédiphame | 2027-06-03 | 2026-06-03 | FALSE | 9B3D97EE-DBF8-4DBD-AE4E-E23726022A85 |
+| 4567 | 4490 | Resanol | 2027-06-03 | 2026-06-03 | FALSE | 9B3D97EE-DBF8-4DBD-AE4E-E23726022A85 |
 
-At the build time of this vignette, there were 1739 product
-registrations for 1110 P-Numbers in the Swiss Register of Plant
+At the build time of this vignette, there were 1635 product
+registrations for 1061 P-Numbers in the Swiss Register of Plant
 Protection Products (SRPPP) as published on the website of the Federal
 Food Safety and Veterinary Office.
 
@@ -434,6 +434,7 @@ example_register$products |>
 |-----:|-------:|:--------------------|:----------------|:------------|
 | 4470 |      1 | Beerenbau           |                 | Erdbeere    |
 | 4470 |     10 | Beerenbau           | Freiland        | Rubus Arten |
+| 4470 |     10 | Beerenbau           | Gewächshaus     | Rubus Arten |
 
 Relations between the cultures are stored as a \[data.tree::Node\]
 object in an attribute named ‘culture_tree’. The first entries from that
@@ -459,30 +460,28 @@ print(culture_tree, limit = 30, "culture_id")
     ## 7   ¦   ¦--Holzpaletten, Packholz, Stammholz     
     ## 8   ¦   ¦--leere Lagerräume                      
     ## 9   ¦   °--Erntegut                              
-    ## 10  ¦--Feldbau allg.                             
-    ## 11  ¦   ¦--Hopfen                                
-    ## 12  ¦   ¦--Futter- und Zuckerrüben               
-    ## 13  ¦   ¦   ¦--Zuckerrübe                        
-    ## 14  ¦   ¦   °--Futterrübe                        
-    ## 15  ¦   ¦--Sonnenblume                           
-    ## 16  ¦   ¦--Sorghum                               
-    ## 17  ¦   ¦--Lupinen                               
-    ## 18  ¦   ¦--Färberdistel (Saflor)                 
-    ## 19  ¦   ¦--Chinaschilf                           
-    ## 20  ¦   ¦--Kartoffeln                            
-    ## 21  ¦   ¦   ¦--Speise- und Futterkartoffeln      
-    ## 22  ¦   ¦   °--Kartoffeln zur Pflanzgutproduktion
-    ## 23  ¦   ¦--Klee zur Saatgutproduktion            
-    ## 24  ¦   ¦--Ackerbohne                            
-    ## 25  ¦   ¦--Kenaf                                 
-    ## 26  ¦   ¦--Eiweisserbse                          
-    ## 27  ¦   ¦--Tabak                                 
-    ## 28  ¦   ¦--Getreide                              
-    ## 29  ¦   ¦   ¦--Triticale                         
-    ## 30  ¦   ¦   ¦   °--... 1 nodes w/ 0 sub          
-    ## 31  ¦   ¦   °--... 6 nodes w/ 20 sub             
-    ## 32  ¦   °--... 12 nodes w/ 30 sub                
-    ## 33  °--... 19 nodes w/ 306 sub                   
+    ## 10  ¦--Reben                                     
+    ## 11  ¦   ¦--Ertragsreben                          
+    ## 12  ¦   °--Jungreben                             
+    ## 13  ¦--Feldbau allg.                             
+    ## 14  ¦   ¦--Hopfen                                
+    ## 15  ¦   ¦--Futter- und Zuckerrüben               
+    ## 16  ¦   ¦   ¦--Zuckerrübe                        
+    ## 17  ¦   ¦   °--Futterrübe                        
+    ## 18  ¦   ¦--Sonnenblume                           
+    ## 19  ¦   ¦--Sorghum                               
+    ## 20  ¦   ¦--Lupinen                               
+    ## 21  ¦   ¦--Färberdistel (Saflor)                 
+    ## 22  ¦   ¦--Chinaschilf                           
+    ## 23  ¦   ¦--Kartoffeln                            
+    ## 24  ¦   ¦   ¦--Speise- und Futterkartoffeln      
+    ## 25  ¦   ¦   °--Kartoffeln zur Pflanzgutproduktion
+    ## 26  ¦   ¦--Klee zur Saatgutproduktion            
+    ## 27  ¦   ¦--Ackerbohne                            
+    ## 28  ¦   ¦--Kenaf                                 
+    ## 29  ¦   ¦--Eiweisserbse                          
+    ## 30  ¦   °--... 14 nodes w/ 31 sub                
+    ## 31  °--... 19 nodes w/ 305 sub                   
     ##                              culture_id
     ## 1                                      
     ## 2  0FC26BDD-5CD1-4321-93D0-6AB24FA678B5
@@ -493,30 +492,28 @@ print(culture_tree, limit = 30, "culture_id")
     ## 7  75047A9C-12E2-4BAC-89D8-B14BC4C6B100
     ## 8  7D23702C-980B-4B90-A86B-70013806D3EA
     ## 9  CC08E1E6-655D-4FAA-B0E8-AD968A68A536
-    ## 10 3783A322-9E9C-44F6-B683-FE35221CA6AC
-    ## 11 01AFF6EB-9C8D-4D0D-B225-0BA07B59A72F
-    ## 12 086E34F3-82E5-4F92-9224-41C9F7529E70
-    ## 13 B542EC7D-B423-43B4-9010-82A6889BB3B4
-    ## 14 C763D817-B4AC-43DB-9C6E-A262CC32F400
-    ## 15 095E9650-A880-4BD2-A1BB-39297582BCE6
-    ## 16 27FBFA25-5091-4D7E-9C96-3C0BC05B6474
-    ## 17 404C1D02-5666-4AA3-8487-65A9EEE0B53D
-    ## 18 49F7DA15-E241-4080-9D42-1523ECA834B5
-    ## 19 4A386AE2-A36F-4A55-8668-7B896A1E8092
-    ## 20 575A1469-EF59-4B4E-96C3-38FC0CAEF637
-    ## 21 4FC4A2B5-73DC-4C30-940C-813BBB4DFD10
-    ## 22 B9DC95B4-DD22-49F9-9048-4B37F8DD8F8F
-    ## 23 6388D9E7-CD0D-4823-80DD-E6FA472AF12C
-    ## 24 657E4B0A-50BD-424B-9DB4-1B84582AD3D7
-    ## 25 6D06A7F9-DF91-4BB5-84B8-FB877C211E66
-    ## 26 7D52C099-7C6F-453C-8513-4BBFB94EE66A
-    ## 27 8262D735-4D45-4499-AE0B-497FF4C0C4AA
-    ## 28 8B5A3E2B-2534-4FC0-84C5-685915165A77
-    ## 29 048FDB44-710A-4801-849C-72F1A458DB82
+    ## 10 2314EB9F-7207-409F-A0D4-89B6A1177363
+    ## 11 293D431D-8501-4D41-A0E5-F1A5AD59C8B6
+    ## 12 516862FD-DCB0-42BF-8E18-ADA820B1DB90
+    ## 13 3783A322-9E9C-44F6-B683-FE35221CA6AC
+    ## 14 01AFF6EB-9C8D-4D0D-B225-0BA07B59A72F
+    ## 15 086E34F3-82E5-4F92-9224-41C9F7529E70
+    ## 16 B542EC7D-B423-43B4-9010-82A6889BB3B4
+    ## 17 C763D817-B4AC-43DB-9C6E-A262CC32F400
+    ## 18 095E9650-A880-4BD2-A1BB-39297582BCE6
+    ## 19 27FBFA25-5091-4D7E-9C96-3C0BC05B6474
+    ## 20 404C1D02-5666-4AA3-8487-65A9EEE0B53D
+    ## 21 49F7DA15-E241-4080-9D42-1523ECA834B5
+    ## 22 4A386AE2-A36F-4A55-8668-7B896A1E8092
+    ## 23 575A1469-EF59-4B4E-96C3-38FC0CAEF637
+    ## 24 4FC4A2B5-73DC-4C30-940C-813BBB4DFD10
+    ## 25 B9DC95B4-DD22-49F9-9048-4B37F8DD8F8F
+    ## 26 6388D9E7-CD0D-4823-80DD-E6FA472AF12C
+    ## 27 657E4B0A-50BD-424B-9DB4-1B84582AD3D7
+    ## 28 6D06A7F9-DF91-4BB5-84B8-FB877C211E66
+    ## 29 7D52C099-7C6F-453C-8513-4BBFB94EE66A
     ## 30                                     
-    ## 31                                     
-    ## 32                                     
-    ## 33
+    ## 31
 
 ### Target organisms
 
@@ -669,81 +666,81 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 7    ¦   ¦--Holzpaletten, Packholz, Stammholz                                   
     ## 8    ¦   ¦--leere Lagerräume                                                    
     ## 9    ¦   °--Erntegut                                                            
-    ## 10   ¦--Feldbau allg.                                                           
-    ## 11   ¦   ¦--Hopfen                                                              
-    ## 12   ¦   ¦--Futter- und Zuckerrüben                                             
-    ## 13   ¦   ¦   ¦--Zuckerrübe                                                      
-    ## 14   ¦   ¦   °--Futterrübe                                                      
-    ## 15   ¦   ¦--Sonnenblume                                                         
-    ## 16   ¦   ¦--Sorghum                                                             
-    ## 17   ¦   ¦--Lupinen                                                             
-    ## 18   ¦   ¦--Färberdistel (Saflor)                                               
-    ## 19   ¦   ¦--Chinaschilf                                                         
-    ## 20   ¦   ¦--Kartoffeln                                                          
-    ## 21   ¦   ¦   ¦--Speise- und Futterkartoffeln                                    
-    ## 22   ¦   ¦   °--Kartoffeln zur Pflanzgutproduktion                              
-    ## 23   ¦   ¦--Klee zur Saatgutproduktion                                          
-    ## 24   ¦   ¦--Ackerbohne                                                          
-    ## 25   ¦   ¦--Kenaf                                                               
-    ## 26   ¦   ¦--Eiweisserbse                                                        
-    ## 27   ¦   ¦--Tabak                                                               
-    ## 28   ¦   ¦--Getreide                                                            
-    ## 29   ¦   ¦   ¦--Triticale                                                       
-    ## 30   ¦   ¦   ¦   °--Wintertriticale                                             
-    ## 31   ¦   ¦   ¦--Wintergetreide                                                  
-    ## 32   ¦   ¦   ¦   ¦--Winterweizen                                                
-    ## 33   ¦   ¦   ¦   ¦--Wintergerste                                                
-    ## 34   ¦   ¦   ¦   ¦--Winterroggen                                                
-    ## 35   ¦   ¦   ¦   ¦--Wintertriticale [dup]                                       
-    ## 36   ¦   ¦   ¦   ¦--Korn (Dinkel)                                               
-    ## 37   ¦   ¦   ¦   °--Emmer                                                       
-    ## 38   ¦   ¦   ¦--Sommergetreide                                                  
-    ## 39   ¦   ¦   ¦   ¦--Sommerweizen                                                
-    ## 40   ¦   ¦   ¦   ¦--Sommergerste                                                
-    ## 41   ¦   ¦   ¦   °--Sommerhafer                                                 
-    ## 42   ¦   ¦   ¦--Roggen                                                          
-    ## 43   ¦   ¦   ¦   °--Winterroggen [dup]                                          
-    ## 44   ¦   ¦   ¦--Weizen                                                          
-    ## 45   ¦   ¦   ¦   ¦--Hartweizen                                                  
-    ## 46   ¦   ¦   ¦   ¦--Korn (Dinkel) [dup]                                         
-    ## 47   ¦   ¦   ¦   ¦--Weichweizen                                                 
-    ## 48   ¦   ¦   ¦   ¦   ¦--Winterweizen [dup]                                      
-    ## 49   ¦   ¦   ¦   ¦   °--Sommerweizen [dup]                                      
-    ## 50   ¦   ¦   ¦   °--Emmer [dup]                                                 
-    ## 51   ¦   ¦   ¦--Gerste                                                          
-    ## 52   ¦   ¦   ¦   ¦--Wintergerste [dup]                                          
-    ## 53   ¦   ¦   ¦   °--Sommergerste [dup]                                          
-    ## 54   ¦   ¦   °--Hafer                                                           
-    ## 55   ¦   ¦       °--Sommerhafer [dup]                                           
-    ## 56   ¦   ¦--Trockenreis                                                         
-    ## 57   ¦   ¦--Mohn                                                                
-    ## 58   ¦   ¦--Lein                                                                
-    ## 59   ¦   ¦--Sojabohne                                                           
-    ## 60   ¦   ¦--Mais                                                                
-    ## 61   ¦   ¦--Raps                                                                
-    ## 62   ¦   ¦   °--Winterraps                                                      
-    ## 63   ¦   ¦--Rispenhirse                                                         
-    ## 64   ¦   ¦--Grasbestände zur Saatgutproduktion                                  
-    ## 65   ¦   ¦--Luzerne                                                             
-    ## 66   ¦   ¦--Anbautechnik                                                        
-    ## 67   ¦   ¦   ¦--Mulchsaaten                                                     
-    ## 68   ¦   ¦   °--Frässaaten                                                      
-    ## 69   ¦   ¦--Wiesen und Weiden                                                   
-    ## 70   ¦   ¦   °--Kleegrasmischung (Kunstwiese)                                   
-    ## 71   ¦   °--Hanf                                                                
-    ## 72   ¦--Rosenwurz                                                               
-    ## 73   ¦--Forstwirtschaft allg.                                                   
-    ## 74   ¦   ¦--Liegendes Rundholz im Wald und auf Lagerplätzen                     
-    ## 75   ¦   ¦--Wald                                                                
-    ## 76   ¦   ¦   °--Forstliche Pflanzgärten                                         
-    ## 77   ¦   °--Forstliche Pflanzgärten [dup]                                       
-    ## 78   ¦--allg. Weinbau                                                           
-    ## 79   ¦   °--Reben                                                               
-    ## 80   ¦       ¦--Ertragsreben                                                    
-    ## 81   ¦       °--Jungreben                                                       
-    ## 82   ¦--Medizinalkräuter                                                        
-    ## 83   ¦   ¦--Baldrian                                                            
-    ## 84   ¦   °--Wolliger Fingerhut                                                  
+    ## 10   ¦--Reben                                                                   
+    ## 11   ¦   ¦--Ertragsreben                                                        
+    ## 12   ¦   °--Jungreben                                                           
+    ## 13   ¦--Feldbau allg.                                                           
+    ## 14   ¦   ¦--Hopfen                                                              
+    ## 15   ¦   ¦--Futter- und Zuckerrüben                                             
+    ## 16   ¦   ¦   ¦--Zuckerrübe                                                      
+    ## 17   ¦   ¦   °--Futterrübe                                                      
+    ## 18   ¦   ¦--Sonnenblume                                                         
+    ## 19   ¦   ¦--Sorghum                                                             
+    ## 20   ¦   ¦--Lupinen                                                             
+    ## 21   ¦   ¦--Färberdistel (Saflor)                                               
+    ## 22   ¦   ¦--Chinaschilf                                                         
+    ## 23   ¦   ¦--Kartoffeln                                                          
+    ## 24   ¦   ¦   ¦--Speise- und Futterkartoffeln                                    
+    ## 25   ¦   ¦   °--Kartoffeln zur Pflanzgutproduktion                              
+    ## 26   ¦   ¦--Klee zur Saatgutproduktion                                          
+    ## 27   ¦   ¦--Ackerbohne                                                          
+    ## 28   ¦   ¦--Kenaf                                                               
+    ## 29   ¦   ¦--Eiweisserbse                                                        
+    ## 30   ¦   ¦--Tabak                                                               
+    ## 31   ¦   ¦--Getreide                                                            
+    ## 32   ¦   ¦   ¦--Triticale                                                       
+    ## 33   ¦   ¦   ¦   °--Wintertriticale                                             
+    ## 34   ¦   ¦   ¦--Wintergetreide                                                  
+    ## 35   ¦   ¦   ¦   ¦--Winterweizen                                                
+    ## 36   ¦   ¦   ¦   ¦--Wintergerste                                                
+    ## 37   ¦   ¦   ¦   ¦--Winterroggen                                                
+    ## 38   ¦   ¦   ¦   ¦--Wintertriticale [dup]                                       
+    ## 39   ¦   ¦   ¦   ¦--Korn (Dinkel)                                               
+    ## 40   ¦   ¦   ¦   °--Emmer                                                       
+    ## 41   ¦   ¦   ¦--Sommergetreide                                                  
+    ## 42   ¦   ¦   ¦   ¦--Sommerweizen                                                
+    ## 43   ¦   ¦   ¦   ¦--Sommergerste                                                
+    ## 44   ¦   ¦   ¦   °--Sommerhafer                                                 
+    ## 45   ¦   ¦   ¦--Roggen                                                          
+    ## 46   ¦   ¦   ¦   °--Winterroggen [dup]                                          
+    ## 47   ¦   ¦   ¦--Weizen                                                          
+    ## 48   ¦   ¦   ¦   ¦--Hartweizen                                                  
+    ## 49   ¦   ¦   ¦   ¦--Korn (Dinkel) [dup]                                         
+    ## 50   ¦   ¦   ¦   ¦--Weichweizen                                                 
+    ## 51   ¦   ¦   ¦   ¦   ¦--Sommerweizen [dup]                                      
+    ## 52   ¦   ¦   ¦   ¦   °--Winterweizen [dup]                                      
+    ## 53   ¦   ¦   ¦   °--Emmer [dup]                                                 
+    ## 54   ¦   ¦   ¦--Gerste                                                          
+    ## 55   ¦   ¦   ¦   ¦--Wintergerste [dup]                                          
+    ## 56   ¦   ¦   ¦   °--Sommergerste [dup]                                          
+    ## 57   ¦   ¦   °--Hafer                                                           
+    ## 58   ¦   ¦       °--Sommerhafer [dup]                                           
+    ## 59   ¦   ¦--Trockenreis                                                         
+    ## 60   ¦   ¦--Mohn                                                                
+    ## 61   ¦   ¦--Lein                                                                
+    ## 62   ¦   ¦--Sojabohne                                                           
+    ## 63   ¦   ¦--Mais                                                                
+    ## 64   ¦   ¦--Raps                                                                
+    ## 65   ¦   ¦   °--Winterraps                                                      
+    ## 66   ¦   ¦--Rispenhirse                                                         
+    ## 67   ¦   ¦--Grasbestände zur Saatgutproduktion                                  
+    ## 68   ¦   ¦--Luzerne                                                             
+    ## 69   ¦   ¦--Anbautechnik                                                        
+    ## 70   ¦   ¦   ¦--Mulchsaaten                                                     
+    ## 71   ¦   ¦   °--Frässaaten                                                      
+    ## 72   ¦   ¦--Wiesen und Weiden                                                   
+    ## 73   ¦   ¦   °--Kleegrasmischung (Kunstwiese)                                   
+    ## 74   ¦   °--Hanf                                                                
+    ## 75   ¦--Rosenwurz                                                               
+    ## 76   ¦--Forstwirtschaft allg.                                                   
+    ## 77   ¦   ¦--Liegendes Rundholz im Wald und auf Lagerplätzen                     
+    ## 78   ¦   ¦--Wald                                                                
+    ## 79   ¦   ¦   °--Forstliche Pflanzgärten                                         
+    ## 80   ¦   °--Forstliche Pflanzgärten [dup]                                       
+    ## 81   ¦--Medizinalkräuter                                                        
+    ## 82   ¦   ¦--Baldrian                                                            
+    ## 83   ¦   °--Wolliger Fingerhut                                                  
+    ## 84   ¦--Zitrusfrüchte                                                           
     ## 85   ¦--Nichtkulturland allg.                                                   
     ## 86   ¦   ¦--Böschungen und Grünstreifen entlang von Verkehrswegen (gem. ChemRRV)
     ## 87   ¦   ¦--Brachland                                                           
@@ -887,133 +884,132 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 225  ¦   ¦   ¦--Wurzelpetersilie                                                
     ## 226  ¦   ¦   ¦--Karotten                                                        
     ## 227  ¦   ¦   ¦--Sellerie                                                        
-    ## 228  ¦   ¦   ¦   ¦--Suppensellerie                                              
-    ## 229  ¦   ¦   ¦   ¦--Stangensellerie                                             
-    ## 230  ¦   ¦   ¦   °--Knollensellerie                                             
-    ## 231  ¦   ¦   °--Pastinake                                                       
-    ## 232  ¦   ¦--Kürbisgewächse (Cucurbitaceae)                                      
-    ## 233  ¦   ¦   ¦--Wassermelonen                                                   
-    ## 234  ¦   ¦   ¦--Gurken                                                          
-    ## 235  ¦   ¦   ¦   ¦--Einlegegurken                                               
-    ## 236  ¦   ¦   ¦   ¦--Nostranogurken                                              
-    ## 237  ¦   ¦   ¦   °--Gewächshausgurken                                           
-    ## 238  ¦   ¦   ¦--Melonen                                                         
-    ## 239  ¦   ¦   ¦--Speisekürbisse (ungeniessbare Schale)                           
-    ## 240  ¦   ¦   ¦--Ölkürbisse                                                      
-    ## 241  ¦   ¦   °--Kürbisse mit geniessbarer Schale                                
-    ## 242  ¦   ¦       ¦--Patisson                                                    
-    ## 243  ¦   ¦       ¦--Zucchetti                                                   
-    ## 244  ¦   ¦       °--Rondini                                                     
-    ## 245  ¦   ¦--Windengewächse (Convolvulaceae)                                     
-    ## 246  ¦   ¦   °--Süsskartoffel                                                   
-    ## 247  ¦   ¦--Korbblütler (Asteraceae)                                            
-    ## 248  ¦   ¦   ¦--Artischocken                                                    
-    ## 249  ¦   ¦   ¦--Kardy                                                           
-    ## 250  ¦   ¦   ¦--Schwarzwurzel                                                   
-    ## 251  ¦   ¦   ¦--Topinambur                                                      
-    ## 252  ¦   ¦   ¦--Chicorée                                                        
-    ## 253  ¦   ¦   °--Salate (Asteraceae)                                             
-    ## 254  ¦   ¦       ¦--Löwenzahn                                                   
-    ## 255  ¦   ¦       ¦--Lactuca-Salate                                              
-    ## 256  ¦   ¦       ¦   ¦--Kopfsalate                                              
-    ## 257  ¦   ¦       ¦   ¦   °--Kopfsalat                                           
-    ## 258  ¦   ¦       ¦   °--Blattsalate (Asteraceae)                                
-    ## 259  ¦   ¦       ¦       °--Schnittsalat                                        
-    ## 260  ¦   ¦       °--Endivien und Blattzichorien                                 
-    ## 261  ¦   ¦           ¦--Endivien                                                
-    ## 262  ¦   ¦           °--Radicchio- und Cicorino-Typen                           
-    ## 263  ¦   ¦--Lippenblütler (Labiatae)                                            
-    ## 264  ¦   ¦   °--Stachys                                                         
-    ## 265  ¦   ¦--Süssgräser (Poaceae)                                                
-    ## 266  ¦   ¦   °--Zuckermais                                                      
-    ## 267  ¦   ¦--Kräuter                                                             
-    ## 268  ¦   ¦--Küchenkräuter                                                       
-    ## 269  ¦   ¦   ¦--Liebstöckel                                                     
-    ## 270  ¦   ¦   ¦--Ysop                                                            
-    ## 271  ¦   ¦   ¦--Koriander                                                       
-    ## 272  ¦   ¦   ¦--Oregano                                                         
-    ## 273  ¦   ¦   ¦--Rosmarin                                                        
-    ## 274  ¦   ¦   ¦--Petersilie                                                      
-    ## 275  ¦   ¦   ¦--Römische Kamille                                                
-    ## 276  ¦   ¦   ¦--Kerbel                                                          
-    ## 277  ¦   ¦   ¦--Minze                                                           
-    ## 278  ¦   ¦   ¦--Basilikum                                                       
-    ## 279  ¦   ¦   ¦--Bohnenkraut                                                     
-    ## 280  ¦   ¦   ¦--Majoran                                                         
-    ## 281  ¦   ¦   ¦--Thymian                                                         
-    ## 282  ¦   ¦   ¦--Kümmel                                                          
-    ## 283  ¦   ¦   ¦--Gewürzfenchel                                                   
-    ## 284  ¦   ¦   ¦--Dill                                                            
-    ## 285  ¦   ¦   ¦--Salbei                                                          
-    ## 286  ¦   ¦   ¦--Süssdolde                                                       
-    ## 287  ¦   ¦   ¦--Estragon                                                        
-    ## 288  ¦   ¦   ¦--Melisse                                                         
-    ## 289  ¦   ¦   °--Schnittlauch                                                    
-    ## 290  ¦   ¦--Hülsenfrüchtler (Fabaceae)                                          
-    ## 291  ¦   ¦   ¦--Kichererbse                                                     
-    ## 292  ¦   ¦   ¦--Linse                                                           
-    ## 293  ¦   ¦   ¦--Puffbohne                                                       
-    ## 294  ¦   ¦   ¦--Erbsen                                                          
-    ## 295  ¦   ¦   ¦   ¦--Erbsen mit Hülsen                                           
-    ## 296  ¦   ¦   ¦   °--Erbsen ohne Hülsen                                          
-    ## 297  ¦   ¦   °--Bohnen                                                          
-    ## 298  ¦   ¦       ¦--Bohnen ohne Hülsen                                          
-    ## 299  ¦   ¦       °--Bohnen mit Hülsen                                           
-    ## 300  ¦   ¦           ¦--Stangenbohne                                            
-    ## 301  ¦   ¦           °--Buschbohne                                              
-    ## 302  ¦   ¦--Kreuzblütler (Brassicaceae)                                         
-    ## 303  ¦   ¦   ¦--Brunnenkresse                                                   
-    ## 304  ¦   ¦   ¦--Kohlarten                                                       
-    ## 305  ¦   ¦   ¦   ¦--Blumenkohle                                                 
-    ## 306  ¦   ¦   ¦   ¦   ¦--Blumenkohl                                              
-    ## 307  ¦   ¦   ¦   ¦   ¦--Romanesco                                               
-    ## 308  ¦   ¦   ¦   ¦   °--Broccoli                                                
-    ## 309  ¦   ¦   ¦   ¦--Blattkohle                                                  
-    ## 310  ¦   ¦   ¦   ¦   ¦--Pak-Choi                                                
-    ## 311  ¦   ¦   ¦   ¦   ¦--Markstammkohl                                           
-    ## 312  ¦   ¦   ¦   ¦   ¦--Chinakohl                                               
-    ## 313  ¦   ¦   ¦   ¦   ¦--Stielmus                                                
-    ## 314  ¦   ¦   ¦   ¦   °--Federkohl                                               
-    ## 315  ¦   ¦   ¦   ¦--Rosenkohl                                                   
-    ## 316  ¦   ¦   ¦   ¦--Kopfkohle                                                   
-    ## 317  ¦   ¦   ¦   °--Kohlrabi                                                    
-    ## 318  ¦   ¦   ¦--Kresse                                                          
-    ## 319  ¦   ¦   ¦--Blattsalate (Brassicaceae)                                      
-    ## 320  ¦   ¦   ¦--Radies                                                          
-    ## 321  ¦   ¦   ¦--Speisekohlrüben                                                 
-    ## 322  ¦   ¦   ¦   ¦--Brassica napus-Rüben                                        
-    ## 323  ¦   ¦   ¦   ¦   °--Bodenkohlrabi                                           
-    ## 324  ¦   ¦   ¦   °--Brassica rapa-Rüben                                         
-    ## 325  ¦   ¦   ¦--Barbarakraut                                                    
-    ## 326  ¦   ¦   ¦--Rettich                                                         
-    ## 327  ¦   ¦   ¦--Asia-Salate (Brassicaceae)                                      
-    ## 328  ¦   ¦   ¦--Cima di Rapa                                                    
-    ## 329  ¦   ¦   ¦--Rucola                                                          
-    ## 330  ¦   ¦   °--Meerrettich                                                     
-    ## 331  ¦   °--Kohlgemüse                                                          
-    ## 332  ¦--Brache                                                                  
-    ## 333  ¦--Traubensilberkerze                                                      
-    ## 334  ¦--Obstbau allg.                                                           
-    ## 335  ¦   ¦--Steinobst                                                           
-    ## 336  ¦   ¦   ¦--Zwetschge / Pflaume                                             
-    ## 337  ¦   ¦   ¦   ¦--Zwetschge                                                   
-    ## 338  ¦   ¦   ¦   °--Pflaume                                                     
-    ## 339  ¦   ¦   ¦--Pfirsich / Nektarine                                            
-    ## 340  ¦   ¦   ¦--Kirsche                                                         
-    ## 341  ¦   ¦   °--Aprikose                                                        
-    ## 342  ¦   ¦--Kernobst                                                            
-    ## 343  ¦   ¦   ¦--Birne / Nashi                                                   
-    ## 344  ¦   ¦   ¦   °--Birne                                                       
-    ## 345  ¦   ¦   ¦--Quitte                                                          
-    ## 346  ¦   ¦   °--Apfel                                                           
-    ## 347  ¦   ¦--Hartschalenobst                                                     
-    ## 348  ¦   ¦   °--Nüsse                                                           
-    ## 349  ¦   ¦       °--Walnuss                                                     
-    ## 350  ¦   °--Olive                                                               
-    ## 351  ¦--Biodiversitätforderflächen allg.                                        
-    ## 352  ¦   ¦--Grünfläche                                                          
-    ## 353  ¦   °--Offene Ackerfläche                                                  
-    ## 354  °--allg. Wiesen und Weiden                                                 
+    ## 228  ¦   ¦   ¦   ¦--Stangensellerie                                             
+    ## 229  ¦   ¦   ¦   °--Knollensellerie                                             
+    ## 230  ¦   ¦   °--Pastinake                                                       
+    ## 231  ¦   ¦--Kürbisgewächse (Cucurbitaceae)                                      
+    ## 232  ¦   ¦   ¦--Wassermelonen                                                   
+    ## 233  ¦   ¦   ¦--Gurken                                                          
+    ## 234  ¦   ¦   ¦   ¦--Einlegegurken                                               
+    ## 235  ¦   ¦   ¦   ¦--Nostranogurken                                              
+    ## 236  ¦   ¦   ¦   °--Gewächshausgurken                                           
+    ## 237  ¦   ¦   ¦--Melonen                                                         
+    ## 238  ¦   ¦   ¦--Speisekürbisse (ungeniessbare Schale)                           
+    ## 239  ¦   ¦   ¦--Ölkürbisse                                                      
+    ## 240  ¦   ¦   °--Kürbisse mit geniessbarer Schale                                
+    ## 241  ¦   ¦       ¦--Patisson                                                    
+    ## 242  ¦   ¦       ¦--Zucchetti                                                   
+    ## 243  ¦   ¦       °--Rondini                                                     
+    ## 244  ¦   ¦--Windengewächse (Convolvulaceae)                                     
+    ## 245  ¦   ¦   °--Süsskartoffel                                                   
+    ## 246  ¦   ¦--Korbblütler (Asteraceae)                                            
+    ## 247  ¦   ¦   ¦--Artischocken                                                    
+    ## 248  ¦   ¦   ¦--Kardy                                                           
+    ## 249  ¦   ¦   ¦--Schwarzwurzel                                                   
+    ## 250  ¦   ¦   ¦--Topinambur                                                      
+    ## 251  ¦   ¦   ¦--Chicorée                                                        
+    ## 252  ¦   ¦   °--Salate (Asteraceae)                                             
+    ## 253  ¦   ¦       ¦--Löwenzahn                                                   
+    ## 254  ¦   ¦       ¦--Lactuca-Salate                                              
+    ## 255  ¦   ¦       ¦   ¦--Kopfsalate                                              
+    ## 256  ¦   ¦       ¦   ¦   °--Kopfsalat                                           
+    ## 257  ¦   ¦       ¦   °--Blattsalate (Asteraceae)                                
+    ## 258  ¦   ¦       ¦       °--Schnittsalat                                        
+    ## 259  ¦   ¦       °--Endivien und Blattzichorien                                 
+    ## 260  ¦   ¦           ¦--Endivien                                                
+    ## 261  ¦   ¦           °--Radicchio- und Cicorino-Typen                           
+    ## 262  ¦   ¦--Lippenblütler (Labiatae)                                            
+    ## 263  ¦   ¦   °--Stachys                                                         
+    ## 264  ¦   ¦--Süssgräser (Poaceae)                                                
+    ## 265  ¦   ¦   °--Zuckermais                                                      
+    ## 266  ¦   ¦--Kräuter                                                             
+    ## 267  ¦   ¦--Küchenkräuter                                                       
+    ## 268  ¦   ¦   ¦--Liebstöckel                                                     
+    ## 269  ¦   ¦   ¦--Ysop                                                            
+    ## 270  ¦   ¦   ¦--Koriander                                                       
+    ## 271  ¦   ¦   ¦--Oregano                                                         
+    ## 272  ¦   ¦   ¦--Rosmarin                                                        
+    ## 273  ¦   ¦   ¦--Petersilie                                                      
+    ## 274  ¦   ¦   ¦--Römische Kamille                                                
+    ## 275  ¦   ¦   ¦--Kerbel                                                          
+    ## 276  ¦   ¦   ¦--Minze                                                           
+    ## 277  ¦   ¦   ¦--Basilikum                                                       
+    ## 278  ¦   ¦   ¦--Bohnenkraut                                                     
+    ## 279  ¦   ¦   ¦--Majoran                                                         
+    ## 280  ¦   ¦   ¦--Thymian                                                         
+    ## 281  ¦   ¦   ¦--Kümmel                                                          
+    ## 282  ¦   ¦   ¦--Gewürzfenchel                                                   
+    ## 283  ¦   ¦   ¦--Dill                                                            
+    ## 284  ¦   ¦   ¦--Salbei                                                          
+    ## 285  ¦   ¦   ¦--Süssdolde                                                       
+    ## 286  ¦   ¦   ¦--Estragon                                                        
+    ## 287  ¦   ¦   ¦--Melisse                                                         
+    ## 288  ¦   ¦   °--Schnittlauch                                                    
+    ## 289  ¦   ¦--Hülsenfrüchtler (Fabaceae)                                          
+    ## 290  ¦   ¦   ¦--Kichererbse                                                     
+    ## 291  ¦   ¦   ¦--Linse                                                           
+    ## 292  ¦   ¦   ¦--Puffbohne                                                       
+    ## 293  ¦   ¦   ¦--Erbsen                                                          
+    ## 294  ¦   ¦   ¦   ¦--Erbsen mit Hülsen                                           
+    ## 295  ¦   ¦   ¦   °--Erbsen ohne Hülsen                                          
+    ## 296  ¦   ¦   °--Bohnen                                                          
+    ## 297  ¦   ¦       ¦--Bohnen ohne Hülsen                                          
+    ## 298  ¦   ¦       °--Bohnen mit Hülsen                                           
+    ## 299  ¦   ¦           ¦--Stangenbohne                                            
+    ## 300  ¦   ¦           °--Buschbohne                                              
+    ## 301  ¦   ¦--Kreuzblütler (Brassicaceae)                                         
+    ## 302  ¦   ¦   ¦--Brunnenkresse                                                   
+    ## 303  ¦   ¦   ¦--Kohlarten                                                       
+    ## 304  ¦   ¦   ¦   ¦--Blumenkohle                                                 
+    ## 305  ¦   ¦   ¦   ¦   ¦--Blumenkohl                                              
+    ## 306  ¦   ¦   ¦   ¦   ¦--Romanesco                                               
+    ## 307  ¦   ¦   ¦   ¦   °--Broccoli                                                
+    ## 308  ¦   ¦   ¦   ¦--Blattkohle                                                  
+    ## 309  ¦   ¦   ¦   ¦   ¦--Pak-Choi                                                
+    ## 310  ¦   ¦   ¦   ¦   ¦--Markstammkohl                                           
+    ## 311  ¦   ¦   ¦   ¦   ¦--Chinakohl                                               
+    ## 312  ¦   ¦   ¦   ¦   ¦--Stielmus                                                
+    ## 313  ¦   ¦   ¦   ¦   °--Federkohl                                               
+    ## 314  ¦   ¦   ¦   ¦--Rosenkohl                                                   
+    ## 315  ¦   ¦   ¦   ¦--Kopfkohle                                                   
+    ## 316  ¦   ¦   ¦   °--Kohlrabi                                                    
+    ## 317  ¦   ¦   ¦--Kresse                                                          
+    ## 318  ¦   ¦   ¦--Blattsalate (Brassicaceae)                                      
+    ## 319  ¦   ¦   ¦--Radies                                                          
+    ## 320  ¦   ¦   ¦--Speisekohlrüben                                                 
+    ## 321  ¦   ¦   ¦   ¦--Brassica napus-Rüben                                        
+    ## 322  ¦   ¦   ¦   ¦   °--Bodenkohlrabi                                           
+    ## 323  ¦   ¦   ¦   °--Brassica rapa-Rüben                                         
+    ## 324  ¦   ¦   ¦--Barbarakraut                                                    
+    ## 325  ¦   ¦   ¦--Rettich                                                         
+    ## 326  ¦   ¦   ¦--Asia-Salate (Brassicaceae)                                      
+    ## 327  ¦   ¦   ¦--Cima di Rapa                                                    
+    ## 328  ¦   ¦   ¦--Rucola                                                          
+    ## 329  ¦   ¦   °--Meerrettich                                                     
+    ## 330  ¦   °--Kohlgemüse                                                          
+    ## 331  ¦--Brache                                                                  
+    ## 332  ¦--Traubensilberkerze                                                      
+    ## 333  ¦--Obstbau allg.                                                           
+    ## 334  ¦   ¦--Steinobst                                                           
+    ## 335  ¦   ¦   ¦--Zwetschge / Pflaume                                             
+    ## 336  ¦   ¦   ¦   ¦--Zwetschge                                                   
+    ## 337  ¦   ¦   ¦   °--Pflaume                                                     
+    ## 338  ¦   ¦   ¦--Pfirsich / Nektarine                                            
+    ## 339  ¦   ¦   ¦--Kirsche                                                         
+    ## 340  ¦   ¦   °--Aprikose                                                        
+    ## 341  ¦   ¦--Kernobst                                                            
+    ## 342  ¦   ¦   ¦--Birne / Nashi                                                   
+    ## 343  ¦   ¦   ¦   °--Birne                                                       
+    ## 344  ¦   ¦   ¦--Quitte                                                          
+    ## 345  ¦   ¦   °--Apfel                                                           
+    ## 346  ¦   ¦--Hartschalenobst                                                     
+    ## 347  ¦   ¦   °--Nüsse                                                           
+    ## 348  ¦   ¦       °--Walnuss                                                     
+    ## 349  ¦   °--Olive                                                               
+    ## 350  ¦--Biodiversitätforderflächen allg.                                        
+    ## 351  ¦   ¦--Grünfläche                                                          
+    ## 352  ¦   °--Offene Ackerfläche                                                  
+    ## 353  °--allg. Wiesen und Weiden                                                 
     ##                               culture_id
     ## 1                                       
     ## 2   0FC26BDD-5CD1-4321-93D0-6AB24FA678B5
@@ -1024,81 +1020,81 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 7   75047A9C-12E2-4BAC-89D8-B14BC4C6B100
     ## 8   7D23702C-980B-4B90-A86B-70013806D3EA
     ## 9   CC08E1E6-655D-4FAA-B0E8-AD968A68A536
-    ## 10  3783A322-9E9C-44F6-B683-FE35221CA6AC
-    ## 11  01AFF6EB-9C8D-4D0D-B225-0BA07B59A72F
-    ## 12  086E34F3-82E5-4F92-9224-41C9F7529E70
-    ## 13  B542EC7D-B423-43B4-9010-82A6889BB3B4
-    ## 14  C763D817-B4AC-43DB-9C6E-A262CC32F400
-    ## 15  095E9650-A880-4BD2-A1BB-39297582BCE6
-    ## 16  27FBFA25-5091-4D7E-9C96-3C0BC05B6474
-    ## 17  404C1D02-5666-4AA3-8487-65A9EEE0B53D
-    ## 18  49F7DA15-E241-4080-9D42-1523ECA834B5
-    ## 19  4A386AE2-A36F-4A55-8668-7B896A1E8092
-    ## 20  575A1469-EF59-4B4E-96C3-38FC0CAEF637
-    ## 21  4FC4A2B5-73DC-4C30-940C-813BBB4DFD10
-    ## 22  B9DC95B4-DD22-49F9-9048-4B37F8DD8F8F
-    ## 23  6388D9E7-CD0D-4823-80DD-E6FA472AF12C
-    ## 24  657E4B0A-50BD-424B-9DB4-1B84582AD3D7
-    ## 25  6D06A7F9-DF91-4BB5-84B8-FB877C211E66
-    ## 26  7D52C099-7C6F-453C-8513-4BBFB94EE66A
-    ## 27  8262D735-4D45-4499-AE0B-497FF4C0C4AA
-    ## 28  8B5A3E2B-2534-4FC0-84C5-685915165A77
-    ## 29  048FDB44-710A-4801-849C-72F1A458DB82
-    ## 30  CEC488FC-D9AD-4515-A28E-DEEC6C807926
-    ## 31  287584B7-E43E-494B-84C2-D13B2C9C3736
-    ## 32  7AB6690B-B2B9-4F12-AFAE-A9B0222C2637
-    ## 33  7D65DFD2-C26E-4CAB-9E2C-66A6C7CBA641
-    ## 34  B74E61A6-30BD-4A63-8A24-94FC0A54D489
-    ## 35  CEC488FC-D9AD-4515-A28E-DEEC6C807926
-    ## 36  D3D49C53-8EBC-4DAC-9C4C-B988AA162F7D
-    ## 37  F730D531-B0C8-4A20-AC4B-4F86445E2491
-    ## 38  449A5380-96E3-4C3F-AB31-7CB3D0579561
-    ## 39  B6669854-1833-4BBC-A931-E67505848EA7
-    ## 40  C026CB2D-39B4-4FDF-AD04-FBA22AD2B4F1
-    ## 41  C9DB1105-33C7-44E8-92BA-9BBE5BA2BB3F
-    ## 42  7D76F5F6-5810-4556-A7D5-84C91FDE3FF2
-    ## 43  B74E61A6-30BD-4A63-8A24-94FC0A54D489
-    ## 44  82376115-14E2-449A-8DFA-F8119476FE3F
-    ## 45  7870FD70-C44A-4788-ABEA-FB673A5FD106
-    ## 46  D3D49C53-8EBC-4DAC-9C4C-B988AA162F7D
-    ## 47  D3D90BE6-0924-4844-98FB-52C4D7F21A38
-    ## 48  7AB6690B-B2B9-4F12-AFAE-A9B0222C2637
-    ## 49  B6669854-1833-4BBC-A931-E67505848EA7
-    ## 50  F730D531-B0C8-4A20-AC4B-4F86445E2491
-    ## 51  F4273CE5-EC2B-42A3-89FC-C5F63EF425D2
-    ## 52  7D65DFD2-C26E-4CAB-9E2C-66A6C7CBA641
-    ## 53  C026CB2D-39B4-4FDF-AD04-FBA22AD2B4F1
-    ## 54  F8A8C1D8-E2C7-4230-8435-4D5AEE69813E
-    ## 55  C9DB1105-33C7-44E8-92BA-9BBE5BA2BB3F
-    ## 56  99379C08-8682-4628-BD67-6E566F5130FA
-    ## 57  9B8F475B-C6FA-4642-9CD8-89A98A293D50
-    ## 58  9BA6BDE9-AD45-4F91-A190-708D39AD5B63
-    ## 59  9F6AE17C-0BE1-457A-B780-D408BCD333BF
-    ## 60  BC86A080-EDBD-4BBC-A36A-BE41037227C4
-    ## 61  BD424265-B4C9-4410-AB7E-982930129FAE
-    ## 62  5755AD92-721E-431E-8473-6FA2F340532F
-    ## 63  C27B142E-1F10-46E0-A1CA-2ACCDA029027
-    ## 64  CDF1E5BC-0740-4214-8912-870CC2BB37F4
-    ## 65  D3CD23DC-4C49-4EE5-8BF8-6B074E74352A
-    ## 66  E107FECF-24B6-43D7-B3E6-05C5C239EFBB
-    ## 67  52019F0F-3BAF-4161-A223-62EECBA47871
-    ## 68  5C0E6310-52CD-4368-9057-135822C019E6
-    ## 69  E77825CE-5021-479E-B6C1-8F55766E497B
-    ## 70  4E1ACD79-F162-4EBB-93CB-C6857A811E9C
-    ## 71  EA82A16B-4A8C-4917-A08F-C2AD3B266640
-    ## 72  38A60506-8FFA-4E1C-92AD-70A25987C64C
-    ## 73  3FEAB48F-0D66-4814-B3E3-C4BC0AB749B3
-    ## 74  13BB4B9E-6CEE-4729-AE29-8A4380EB33B0
-    ## 75  19CC4F57-CB08-4970-BEDB-3DB2B2CB1034
-    ## 76  43FC7C18-BDA5-4364-B4CA-74EA37B7B8DC
-    ## 77  43FC7C18-BDA5-4364-B4CA-74EA37B7B8DC
-    ## 78  43ED81C2-40E7-4A22-9114-3E623BE1B14C
-    ## 79  2314EB9F-7207-409F-A0D4-89B6A1177363
-    ## 80  293D431D-8501-4D41-A0E5-F1A5AD59C8B6
-    ## 81  516862FD-DCB0-42BF-8E18-ADA820B1DB90
-    ## 82  79A5CFAD-0AB3-41EB-8C69-E260DCD2DEE6
-    ## 83  6C44D265-956D-457C-B395-71C81B327416
-    ## 84  C38D7DE4-C804-4F7C-AA2F-A536D03E0DFC
+    ## 10  2314EB9F-7207-409F-A0D4-89B6A1177363
+    ## 11  293D431D-8501-4D41-A0E5-F1A5AD59C8B6
+    ## 12  516862FD-DCB0-42BF-8E18-ADA820B1DB90
+    ## 13  3783A322-9E9C-44F6-B683-FE35221CA6AC
+    ## 14  01AFF6EB-9C8D-4D0D-B225-0BA07B59A72F
+    ## 15  086E34F3-82E5-4F92-9224-41C9F7529E70
+    ## 16  B542EC7D-B423-43B4-9010-82A6889BB3B4
+    ## 17  C763D817-B4AC-43DB-9C6E-A262CC32F400
+    ## 18  095E9650-A880-4BD2-A1BB-39297582BCE6
+    ## 19  27FBFA25-5091-4D7E-9C96-3C0BC05B6474
+    ## 20  404C1D02-5666-4AA3-8487-65A9EEE0B53D
+    ## 21  49F7DA15-E241-4080-9D42-1523ECA834B5
+    ## 22  4A386AE2-A36F-4A55-8668-7B896A1E8092
+    ## 23  575A1469-EF59-4B4E-96C3-38FC0CAEF637
+    ## 24  4FC4A2B5-73DC-4C30-940C-813BBB4DFD10
+    ## 25  B9DC95B4-DD22-49F9-9048-4B37F8DD8F8F
+    ## 26  6388D9E7-CD0D-4823-80DD-E6FA472AF12C
+    ## 27  657E4B0A-50BD-424B-9DB4-1B84582AD3D7
+    ## 28  6D06A7F9-DF91-4BB5-84B8-FB877C211E66
+    ## 29  7D52C099-7C6F-453C-8513-4BBFB94EE66A
+    ## 30  8262D735-4D45-4499-AE0B-497FF4C0C4AA
+    ## 31  8B5A3E2B-2534-4FC0-84C5-685915165A77
+    ## 32  048FDB44-710A-4801-849C-72F1A458DB82
+    ## 33  CEC488FC-D9AD-4515-A28E-DEEC6C807926
+    ## 34  287584B7-E43E-494B-84C2-D13B2C9C3736
+    ## 35  5516DCFD-8D7B-4396-8E0E-3A8A4F36A158
+    ## 36  7D65DFD2-C26E-4CAB-9E2C-66A6C7CBA641
+    ## 37  B74E61A6-30BD-4A63-8A24-94FC0A54D489
+    ## 38  CEC488FC-D9AD-4515-A28E-DEEC6C807926
+    ## 39  D3D49C53-8EBC-4DAC-9C4C-B988AA162F7D
+    ## 40  F730D531-B0C8-4A20-AC4B-4F86445E2491
+    ## 41  449A5380-96E3-4C3F-AB31-7CB3D0579561
+    ## 42  50214B62-758B-46B0-9A7E-31575575AF8D
+    ## 43  C026CB2D-39B4-4FDF-AD04-FBA22AD2B4F1
+    ## 44  C9DB1105-33C7-44E8-92BA-9BBE5BA2BB3F
+    ## 45  7D76F5F6-5810-4556-A7D5-84C91FDE3FF2
+    ## 46  B74E61A6-30BD-4A63-8A24-94FC0A54D489
+    ## 47  82376115-14E2-449A-8DFA-F8119476FE3F
+    ## 48  7870FD70-C44A-4788-ABEA-FB673A5FD106
+    ## 49  D3D49C53-8EBC-4DAC-9C4C-B988AA162F7D
+    ## 50  D3D90BE6-0924-4844-98FB-52C4D7F21A38
+    ## 51  50214B62-758B-46B0-9A7E-31575575AF8D
+    ## 52  5516DCFD-8D7B-4396-8E0E-3A8A4F36A158
+    ## 53  F730D531-B0C8-4A20-AC4B-4F86445E2491
+    ## 54  F4273CE5-EC2B-42A3-89FC-C5F63EF425D2
+    ## 55  7D65DFD2-C26E-4CAB-9E2C-66A6C7CBA641
+    ## 56  C026CB2D-39B4-4FDF-AD04-FBA22AD2B4F1
+    ## 57  F8A8C1D8-E2C7-4230-8435-4D5AEE69813E
+    ## 58  C9DB1105-33C7-44E8-92BA-9BBE5BA2BB3F
+    ## 59  99379C08-8682-4628-BD67-6E566F5130FA
+    ## 60  9B8F475B-C6FA-4642-9CD8-89A98A293D50
+    ## 61  9BA6BDE9-AD45-4F91-A190-708D39AD5B63
+    ## 62  9F6AE17C-0BE1-457A-B780-D408BCD333BF
+    ## 63  BC86A080-EDBD-4BBC-A36A-BE41037227C4
+    ## 64  BD424265-B4C9-4410-AB7E-982930129FAE
+    ## 65  5755AD92-721E-431E-8473-6FA2F340532F
+    ## 66  C27B142E-1F10-46E0-A1CA-2ACCDA029027
+    ## 67  CDF1E5BC-0740-4214-8912-870CC2BB37F4
+    ## 68  D3CD23DC-4C49-4EE5-8BF8-6B074E74352A
+    ## 69  E107FECF-24B6-43D7-B3E6-05C5C239EFBB
+    ## 70  52019F0F-3BAF-4161-A223-62EECBA47871
+    ## 71  5C0E6310-52CD-4368-9057-135822C019E6
+    ## 72  E77825CE-5021-479E-B6C1-8F55766E497B
+    ## 73  4E1ACD79-F162-4EBB-93CB-C6857A811E9C
+    ## 74  EA82A16B-4A8C-4917-A08F-C2AD3B266640
+    ## 75  38A60506-8FFA-4E1C-92AD-70A25987C64C
+    ## 76  3FEAB48F-0D66-4814-B3E3-C4BC0AB749B3
+    ## 77  13BB4B9E-6CEE-4729-AE29-8A4380EB33B0
+    ## 78  19CC4F57-CB08-4970-BEDB-3DB2B2CB1034
+    ## 79  43FC7C18-BDA5-4364-B4CA-74EA37B7B8DC
+    ## 80  43FC7C18-BDA5-4364-B4CA-74EA37B7B8DC
+    ## 81  79A5CFAD-0AB3-41EB-8C69-E260DCD2DEE6
+    ## 82  6C44D265-956D-457C-B395-71C81B327416
+    ## 83  C38D7DE4-C804-4F7C-AA2F-A536D03E0DFC
+    ## 84  7C7C6764-F232-4220-A715-A1CDDE460ABA
     ## 85  7F20F06C-C950-49B9-A78F-9E2F696B079E
     ## 86  A22521E4-7D71-40C2-9FDF-B1230008D934
     ## 87  AE465EA2-A950-4661-B631-D5A267B2F076
@@ -1242,133 +1238,132 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 225 21228D46-5B00-4CDD-9C71-48C0A0B21C78
     ## 226 2AB457D1-DB9D-4545-92FF-04A6BD2CEC08
     ## 227 D36B92CB-136F-46C3-8217-10C3F86ECA12
-    ## 228 18C6314C-C067-4E7F-AAB6-2DEF3F01DF9D
-    ## 229 3702313F-95C6-4FE9-8B6B-C7CE3987CD18
-    ## 230 56884AC3-B629-440D-8E82-05075A18697F
-    ## 231 EE7EE009-EBD4-471D-AE85-1A98130F6119
-    ## 232 8303C191-3315-4942-91DF-668C019850D7
-    ## 233 09269926-BA07-42DC-BE9D-5B34658BDBF0
-    ## 234 30F9F737-0A18-43EC-AF88-F28940E567F1
-    ## 235 238AB652-AD62-4703-A74B-7550C693ED6E
-    ## 236 AED83C4B-0546-4C91-B370-4AB5B425942F
-    ## 237 CE13A930-22B8-44D6-98E4-97707B0F7F6C
-    ## 238 399AC89E-29BB-44AD-8B1F-0B2F327D5230
-    ## 239 573B50E9-ED1D-4999-B4FD-4537CA2A6306
-    ## 240 BBD16782-6EB3-4923-9DBB-CC7D97EBCB0E
-    ## 241 FE69D926-4BE1-4C67-840E-30C3D299442E
-    ## 242 3447F4C9-2E90-437F-A240-0462AFEDF2B5
-    ## 243 C1A1842A-37E5-46D3-9646-9ECC15BAEE99
-    ## 244 F6A02973-2AF5-47AF-B99D-FFAD9A24BCB4
-    ## 245 855980B6-D3CA-46B5-86C5-12E9847344B5
-    ## 246 EF29B430-95C5-45D4-A812-DCCE046E1B8E
-    ## 247 B05127D4-FF0A-4F36-AFDD-0D487043122A
-    ## 248 1BFC9694-C7DC-4D74-84B2-1418AB94A8BA
-    ## 249 3346CB25-6DC9-42AF-8BA2-F725BD92304A
-    ## 250 9A9333CA-AD6C-459D-9AFF-B8E8FB2FF8D4
-    ## 251 BDB73EC5-46E5-413B-85B5-78D3801F4E7E
-    ## 252 E5B9C6F0-5C57-4A12-8ED9-D65B669B8243
-    ## 253 E786D43D-444B-49D6-B0D0-294265F91403
-    ## 254 25DA6F5A-1BD0-4040-A210-BB05CCB66AE4
-    ## 255 33686F38-1E1A-4698-81E4-C40EE4494EF3
-    ## 256 4DD550C5-15BB-4D52-98BD-6770972575F0
-    ## 257 B02E0EFA-B8AF-425A-A779-6A4DFE8D4172
-    ## 258 9CA61204-7EA7-4F2F-BAD3-BD02EDD6A829
-    ## 259 BC3BA289-5090-487A-A2FE-3B0A0FDE4A1B
-    ## 260 8DB1A579-6BAC-4DCB-8026-E79B65D3BD3A
-    ## 261 62BF86AE-FD69-4F95-A72C-1D57AF1DCD99
-    ## 262 B535B6DD-517D-4A62-ACC7-2948B15175ED
-    ## 263 BA6FCA8F-68B8-4408-A267-2546B1FA5764
-    ## 264 1F0B6451-EC2C-4647-A53A-23B0EAE626B1
-    ## 265 BF77A7F8-C4C5-43AF-9BCD-B7F904506E7A
-    ## 266 5433C814-C0CD-4815-B236-2D02E1C66F3D
-    ## 267 C3F940E4-D07C-4F4D-851C-D1024F8A6A62
-    ## 268 D541F2F5-8BA6-4E26-AA66-9CF469648AFF
-    ## 269 068FF636-982B-4F95-A1C1-93E3DC0B7162
-    ## 270 0A88EFE2-B85E-4BF7-9C38-AEE8CB2BFE42
-    ## 271 0DAB25B6-C3AA-430B-BF83-05FA66D889A4
-    ## 272 0E2847EB-CEFD-4640-82EB-F09F3F1A5E13
-    ## 273 14B19DFD-331F-4C30-8724-8EDDF8E2D0D4
-    ## 274 1A1D511B-4ABD-44F2-8BB5-55192F5310D2
-    ## 275 25DC9B01-CA06-426A-B743-C0D293447898
-    ## 276 2C8A4414-AD7F-4708-9C58-BF1969131693
-    ## 277 37059300-8031-4A64-B75C-7490288E32BA
-    ## 278 3C2F424F-DFA0-4A59-A3DF-6E33A6B0B97E
-    ## 279 4D799EC6-1483-4D65-90EA-8DDB6A4166CA
-    ## 280 710CC0C8-B138-4B31-9975-4DA04AF67792
-    ## 281 730AACDC-B956-493D-8148-7520019CE0BC
-    ## 282 807F5A2C-7904-456D-BBC7-A80A4B207964
-    ## 283 8512D352-73CC-4535-9469-965AAF1FD0B1
-    ## 284 91522E50-F1AC-42B1-870B-68218110C235
-    ## 285 A067CC81-6A5D-4684-BE95-7941A51B9EF2
-    ## 286 A2D2B4EC-D7D6-4A30-BEE9-0A8F907A874A
-    ## 287 ABF54D5D-620B-4A08-A37D-416C1AD8D1BF
-    ## 288 D51188F1-9F8F-46E6-8F5B-550A7D45A4BE
-    ## 289 FA8C26CF-E3B4-456D-AA4E-94D21AEADA1A
-    ## 290 DB4E4C8B-016C-4C31-8DC5-587A9F1F8FFD
-    ## 291 2260B6A9-FC51-4F50-8E8F-D39BC6D5DA3A
-    ## 292 54C75B64-57C4-46E2-BCEA-741EBC10FDDF
-    ## 293 56AF3EA3-01F4-4F10-B240-7EF4BE1C1CCE
-    ## 294 5DF3AB4D-7CAC-4112-90D9-67BD80EC5E96
-    ## 295 02BF379A-E526-422A-952B-3B0CD995F8C1
-    ## 296 C5188A42-9C79-4110-B1E8-AEE9D6078BEA
-    ## 297 A8BAC5BB-239F-4EE0-8CE2-F55590DA3FC0
-    ## 298 102C28F6-4AFB-4079-909B-ACE8E0819A77
-    ## 299 F7BB2F1C-EDE5-4C95-931E-0B2C973F5A29
-    ## 300 4465118D-78E7-4748-A47A-7F39E593771A
-    ## 301 930524FB-BD0A-4CA9-A89D-4FEEE1F9174F
-    ## 302 E55D75D3-B805-4BFD-B2B0-D02368BD32AC
-    ## 303 19C5BA72-A0D5-4409-8D05-0A7C9D821E20
-    ## 304 4380EC0F-E195-4783-8BB7-F6B0464B37D6
-    ## 305 4A22B9D3-747C-4323-A852-1CB1F6ADB680
-    ## 306 1E129025-DFD8-42D1-8A86-D90485B282A1
-    ## 307 8AFA14F8-CCE3-4012-BD12-9D690EBAE1AD
-    ## 308 B9323B4D-249D-4CF3-A5DF-4FDA2E66532F
-    ## 309 6F26F4E0-401C-4B16-A28B-4CC889907361
-    ## 310 394AE687-29A0-4BA6-B0B9-D7DFB0C08FCE
-    ## 311 80395E92-C39B-45D9-91AC-AB7E6DCAC3DB
-    ## 312 C37A7EE2-D06B-4204-809A-F50A934F79E3
-    ## 313 DA5835F6-C295-4A4F-829D-007B1FA50A6D
-    ## 314 DF4B3775-8361-41CE-9843-AC953197403D
-    ## 315 7B90BAC4-B80F-4039-ADC3-ADF9225CCBB7
-    ## 316 CA58ABAE-E494-4608-BE51-5FF49D853A03
-    ## 317 D8A50212-BD15-456A-9D2E-2A401C2EF21D
-    ## 318 7CE53BA0-097D-44FB-82FF-C30DFD3769DD
-    ## 319 85BB3788-27A8-4E73-800A-0E8F154EC0BE
-    ## 320 8FF3D364-2BA6-40AA-A370-4B72E3CAC8DF
-    ## 321 A0C29069-5DBA-4E89-B7F9-4C556C272821
-    ## 322 1F004DAA-89AD-4A9D-A172-95D24B8A45FA
-    ## 323 EB820B26-DE4E-4AF4-8BA3-46844F045306
-    ## 324 BFD1B79E-ABD1-4A44-8E61-891FF97960A1
-    ## 325 BA2DECCF-5987-4987-B56E-C5EC6E5D19C0
-    ## 326 BB923645-6E65-48EE-9C64-DA2232EEE7EF
-    ## 327 BFDDCB65-6E46-47E1-90B1-A998D5BD0546
-    ## 328 C264982A-CA81-4311-9E38-67D2D956BC78
-    ## 329 CC9D982D-A99F-4143-8298-BC029BD1D1AD
-    ## 330 EACDD832-D1CD-479C-973F-CD0DB6A9FBC3
-    ## 331 EB0C465C-50B7-4DC0-914B-ABE4C284A907
-    ## 332 C8AB8319-939E-4CF3-B78E-549A85DEF756
-    ## 333 D1C8A572-3D39-46F7-BEAC-10B485FE4FC3
-    ## 334 DA71526F-AC1D-40F1-8EF5-109E3F3FFD76
-    ## 335 01D7815D-B309-4ECF-B172-DA38B80C8732
-    ## 336 24A364B9-6BD7-42A6-A9EC-AB9E94E010FF
-    ## 337 66B27CD1-032A-456E-99C4-28F6E989CC14
-    ## 338 9C38BA77-FDC8-461A-800A-9E2467C52105
-    ## 339 307A62EA-67D6-4D28-9CF7-F1218C9BE2CD
-    ## 340 ABA3C163-EFDF-4B91-9F61-8380B6DDE0A6
-    ## 341 EEC471CB-C715-489D-B3E5-2A0D37DC2A90
-    ## 342 0F5F1FEE-084C-4961-A76F-82F9B17B2635
-    ## 343 9CBD7DB6-38F5-4C41-952D-72F253C88809
-    ## 344 42466A90-AFCD-4DA6-8769-99C4BC5BE217
-    ## 345 FD180555-9DEF-42BA-86E0-EBD31AB8FABB
-    ## 346 FD18F42C-C390-4701-B07B-B8108B33320B
-    ## 347 6EDA1989-51C8-490E-90FD-974CE3E8FF03
-    ## 348 77462EAB-3BD3-4EAC-B740-F95597FFAE35
-    ## 349 6D45EAF5-D29C-48AB-A212-91C67357E898
-    ## 350 9BCEB85B-1578-4001-839D-68BFB9CE4CD8
-    ## 351 E798A7B8-F618-42EE-88F4-289B1283C7B3
-    ## 352 24EA0CC6-D1D5-4BB4-981C-A836E3D7125D
-    ## 353 8BDDCACC-13C1-4676-9322-402ECF20BE85
-    ## 354 FD7AB34C-F432-445D-9440-F44FDAB8422C
+    ## 228 3702313F-95C6-4FE9-8B6B-C7CE3987CD18
+    ## 229 56884AC3-B629-440D-8E82-05075A18697F
+    ## 230 EE7EE009-EBD4-471D-AE85-1A98130F6119
+    ## 231 8303C191-3315-4942-91DF-668C019850D7
+    ## 232 09269926-BA07-42DC-BE9D-5B34658BDBF0
+    ## 233 30F9F737-0A18-43EC-AF88-F28940E567F1
+    ## 234 238AB652-AD62-4703-A74B-7550C693ED6E
+    ## 235 AED83C4B-0546-4C91-B370-4AB5B425942F
+    ## 236 CE13A930-22B8-44D6-98E4-97707B0F7F6C
+    ## 237 399AC89E-29BB-44AD-8B1F-0B2F327D5230
+    ## 238 573B50E9-ED1D-4999-B4FD-4537CA2A6306
+    ## 239 BBD16782-6EB3-4923-9DBB-CC7D97EBCB0E
+    ## 240 FE69D926-4BE1-4C67-840E-30C3D299442E
+    ## 241 3447F4C9-2E90-437F-A240-0462AFEDF2B5
+    ## 242 C1A1842A-37E5-46D3-9646-9ECC15BAEE99
+    ## 243 F6A02973-2AF5-47AF-B99D-FFAD9A24BCB4
+    ## 244 855980B6-D3CA-46B5-86C5-12E9847344B5
+    ## 245 EF29B430-95C5-45D4-A812-DCCE046E1B8E
+    ## 246 B05127D4-FF0A-4F36-AFDD-0D487043122A
+    ## 247 1BFC9694-C7DC-4D74-84B2-1418AB94A8BA
+    ## 248 3346CB25-6DC9-42AF-8BA2-F725BD92304A
+    ## 249 9A9333CA-AD6C-459D-9AFF-B8E8FB2FF8D4
+    ## 250 BDB73EC5-46E5-413B-85B5-78D3801F4E7E
+    ## 251 E5B9C6F0-5C57-4A12-8ED9-D65B669B8243
+    ## 252 E786D43D-444B-49D6-B0D0-294265F91403
+    ## 253 25DA6F5A-1BD0-4040-A210-BB05CCB66AE4
+    ## 254 33686F38-1E1A-4698-81E4-C40EE4494EF3
+    ## 255 4DD550C5-15BB-4D52-98BD-6770972575F0
+    ## 256 B02E0EFA-B8AF-425A-A779-6A4DFE8D4172
+    ## 257 9CA61204-7EA7-4F2F-BAD3-BD02EDD6A829
+    ## 258 BC3BA289-5090-487A-A2FE-3B0A0FDE4A1B
+    ## 259 8DB1A579-6BAC-4DCB-8026-E79B65D3BD3A
+    ## 260 62BF86AE-FD69-4F95-A72C-1D57AF1DCD99
+    ## 261 B535B6DD-517D-4A62-ACC7-2948B15175ED
+    ## 262 BA6FCA8F-68B8-4408-A267-2546B1FA5764
+    ## 263 1F0B6451-EC2C-4647-A53A-23B0EAE626B1
+    ## 264 BF77A7F8-C4C5-43AF-9BCD-B7F904506E7A
+    ## 265 5433C814-C0CD-4815-B236-2D02E1C66F3D
+    ## 266 C3F940E4-D07C-4F4D-851C-D1024F8A6A62
+    ## 267 D541F2F5-8BA6-4E26-AA66-9CF469648AFF
+    ## 268 068FF636-982B-4F95-A1C1-93E3DC0B7162
+    ## 269 0A88EFE2-B85E-4BF7-9C38-AEE8CB2BFE42
+    ## 270 0DAB25B6-C3AA-430B-BF83-05FA66D889A4
+    ## 271 0E2847EB-CEFD-4640-82EB-F09F3F1A5E13
+    ## 272 14B19DFD-331F-4C30-8724-8EDDF8E2D0D4
+    ## 273 1A1D511B-4ABD-44F2-8BB5-55192F5310D2
+    ## 274 25DC9B01-CA06-426A-B743-C0D293447898
+    ## 275 2C8A4414-AD7F-4708-9C58-BF1969131693
+    ## 276 37059300-8031-4A64-B75C-7490288E32BA
+    ## 277 3C2F424F-DFA0-4A59-A3DF-6E33A6B0B97E
+    ## 278 4D799EC6-1483-4D65-90EA-8DDB6A4166CA
+    ## 279 710CC0C8-B138-4B31-9975-4DA04AF67792
+    ## 280 730AACDC-B956-493D-8148-7520019CE0BC
+    ## 281 807F5A2C-7904-456D-BBC7-A80A4B207964
+    ## 282 8512D352-73CC-4535-9469-965AAF1FD0B1
+    ## 283 91522E50-F1AC-42B1-870B-68218110C235
+    ## 284 A067CC81-6A5D-4684-BE95-7941A51B9EF2
+    ## 285 A2D2B4EC-D7D6-4A30-BEE9-0A8F907A874A
+    ## 286 ABF54D5D-620B-4A08-A37D-416C1AD8D1BF
+    ## 287 D51188F1-9F8F-46E6-8F5B-550A7D45A4BE
+    ## 288 FA8C26CF-E3B4-456D-AA4E-94D21AEADA1A
+    ## 289 DB4E4C8B-016C-4C31-8DC5-587A9F1F8FFD
+    ## 290 2260B6A9-FC51-4F50-8E8F-D39BC6D5DA3A
+    ## 291 54C75B64-57C4-46E2-BCEA-741EBC10FDDF
+    ## 292 56AF3EA3-01F4-4F10-B240-7EF4BE1C1CCE
+    ## 293 5DF3AB4D-7CAC-4112-90D9-67BD80EC5E96
+    ## 294 02BF379A-E526-422A-952B-3B0CD995F8C1
+    ## 295 C5188A42-9C79-4110-B1E8-AEE9D6078BEA
+    ## 296 A8BAC5BB-239F-4EE0-8CE2-F55590DA3FC0
+    ## 297 102C28F6-4AFB-4079-909B-ACE8E0819A77
+    ## 298 F7BB2F1C-EDE5-4C95-931E-0B2C973F5A29
+    ## 299 4465118D-78E7-4748-A47A-7F39E593771A
+    ## 300 930524FB-BD0A-4CA9-A89D-4FEEE1F9174F
+    ## 301 E55D75D3-B805-4BFD-B2B0-D02368BD32AC
+    ## 302 19C5BA72-A0D5-4409-8D05-0A7C9D821E20
+    ## 303 4380EC0F-E195-4783-8BB7-F6B0464B37D6
+    ## 304 4A22B9D3-747C-4323-A852-1CB1F6ADB680
+    ## 305 1E129025-DFD8-42D1-8A86-D90485B282A1
+    ## 306 8AFA14F8-CCE3-4012-BD12-9D690EBAE1AD
+    ## 307 B9323B4D-249D-4CF3-A5DF-4FDA2E66532F
+    ## 308 6F26F4E0-401C-4B16-A28B-4CC889907361
+    ## 309 394AE687-29A0-4BA6-B0B9-D7DFB0C08FCE
+    ## 310 80395E92-C39B-45D9-91AC-AB7E6DCAC3DB
+    ## 311 C37A7EE2-D06B-4204-809A-F50A934F79E3
+    ## 312 DA5835F6-C295-4A4F-829D-007B1FA50A6D
+    ## 313 DF4B3775-8361-41CE-9843-AC953197403D
+    ## 314 7B90BAC4-B80F-4039-ADC3-ADF9225CCBB7
+    ## 315 CA58ABAE-E494-4608-BE51-5FF49D853A03
+    ## 316 D8A50212-BD15-456A-9D2E-2A401C2EF21D
+    ## 317 7CE53BA0-097D-44FB-82FF-C30DFD3769DD
+    ## 318 85BB3788-27A8-4E73-800A-0E8F154EC0BE
+    ## 319 8FF3D364-2BA6-40AA-A370-4B72E3CAC8DF
+    ## 320 A0C29069-5DBA-4E89-B7F9-4C556C272821
+    ## 321 1F004DAA-89AD-4A9D-A172-95D24B8A45FA
+    ## 322 EB820B26-DE4E-4AF4-8BA3-46844F045306
+    ## 323 BFD1B79E-ABD1-4A44-8E61-891FF97960A1
+    ## 324 BA2DECCF-5987-4987-B56E-C5EC6E5D19C0
+    ## 325 BB923645-6E65-48EE-9C64-DA2232EEE7EF
+    ## 326 BFDDCB65-6E46-47E1-90B1-A998D5BD0546
+    ## 327 C264982A-CA81-4311-9E38-67D2D956BC78
+    ## 328 CC9D982D-A99F-4143-8298-BC029BD1D1AD
+    ## 329 EACDD832-D1CD-479C-973F-CD0DB6A9FBC3
+    ## 330 EB0C465C-50B7-4DC0-914B-ABE4C284A907
+    ## 331 C8AB8319-939E-4CF3-B78E-549A85DEF756
+    ## 332 D1C8A572-3D39-46F7-BEAC-10B485FE4FC3
+    ## 333 DA71526F-AC1D-40F1-8EF5-109E3F3FFD76
+    ## 334 01D7815D-B309-4ECF-B172-DA38B80C8732
+    ## 335 2BAE6070-8C61-46B6-A853-BF04C83BB5F4
+    ## 336 66B27CD1-032A-456E-99C4-28F6E989CC14
+    ## 337 9C38BA77-FDC8-461A-800A-9E2467C52105
+    ## 338 307A62EA-67D6-4D28-9CF7-F1218C9BE2CD
+    ## 339 ABA3C163-EFDF-4B91-9F61-8380B6DDE0A6
+    ## 340 EEC471CB-C715-489D-B3E5-2A0D37DC2A90
+    ## 341 0F5F1FEE-084C-4961-A76F-82F9B17B2635
+    ## 342 9CBD7DB6-38F5-4C41-952D-72F253C88809
+    ## 343 42466A90-AFCD-4DA6-8769-99C4BC5BE217
+    ## 344 FD180555-9DEF-42BA-86E0-EBD31AB8FABB
+    ## 345 FD18F42C-C390-4701-B07B-B8108B33320B
+    ## 346 6EDA1989-51C8-490E-90FD-974CE3E8FF03
+    ## 347 77462EAB-3BD3-4EAC-B740-F95597FFAE35
+    ## 348 6D45EAF5-D29C-48AB-A212-91C67357E898
+    ## 349 9BCEB85B-1578-4001-839D-68BFB9CE4CD8
+    ## 350 E798A7B8-F618-42EE-88F4-289B1283C7B3
+    ## 351 24EA0CC6-D1D5-4BB4-981C-A836E3D7125D
+    ## 352 8BDDCACC-13C1-4676-9322-402ECF20BE85
+    ## 353 FD7AB34C-F432-445D-9440-F44FDAB8422C
     ##                                                                       name_fr
     ## 1                                                                            
     ## 2                                           Lager- und Produktionsräume allg.
@@ -1379,81 +1374,81 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 7                          Palette en bois, bois d'emballage, bois en général
     ## 8                                                             Êntrepôts vides
     ## 9                                                              denrée stockée
-    ## 10                                                  grande culture en général
-    ## 11                                                                    Houblon
-    ## 12                                           betteraves à sucre et fourragère
-    ## 13                                                          Betterave à sucre
-    ## 14                                                       Betterave fourragère
-    ## 15                                                                  Tournesol
-    ## 16                                                              Sorgho commun
-    ## 17                                                                      Lupin
-    ## 18                                                                   Carthame
-    ## 19                                                            Roseau de Chine
-    ## 20                                                            pommes de terre
-    ## 21                              pommes de terre de consommation et fourragère
-    ## 22                               pommes de terre pour la production de plants
-    ## 23                                     Trèfles pour la production de semences
-    ## 24                                                                   féverole
-    ## 25                                                                      Kenaf
-    ## 26                                                          pois protéagineux
-    ## 27                                                                      Tabac
-    ## 28                                                                   Céréales
-    ## 29                                                                  Triticale
-    ## 30                                                        Triticale d'automne
-    ## 31                                                         Céréales d'automne
-    ## 32                                                              Blé d'automne
-    ## 33                                                             Orge d'automne
-    ## 34                                                           Seigle d'automne
-    ## 35                                                        Triticale d'automne
-    ## 36                                                                   Épeautre
-    ## 37                                                                 Amidonnier
-    ## 38                                                      Céréales de printemps
-    ## 39                                                           Blé de printemps
-    ## 40                                                          orge de printemps
-    ## 41                                                        Avoine de printemps
-    ## 42                                                                     Seigle
-    ## 43                                                           Seigle d'automne
-    ## 44                                                                        Blé
-    ## 45                                                                    Blé dur
-    ## 46                                                                   Épeautre
-    ## 47                                                                 Blé tendre
-    ## 48                                                              Blé d'automne
-    ## 49                                                           Blé de printemps
-    ## 50                                                                 Amidonnier
-    ## 51                                                                       Orge
-    ## 52                                                             Orge d'automne
-    ## 53                                                          orge de printemps
-    ## 54                                                                     Avoine
-    ## 55                                                        Avoine de printemps
-    ## 56                                                  Riz semis sur terrain sec
-    ## 57                                                                      pavot
-    ## 58                                                                        Lin
-    ## 59                                                                       Soja
-    ## 60                                                                       maïs
-    ## 61                                                                      Colza
-    ## 62                                                            Colza d'automne
-    ## 63                                                                     millet
-    ## 64                                   Graminées pour la production de semences
-    ## 65                                                                    Luzerne
-    ## 66                                                      techniques culturales
-    ## 67                                                         semis sous litière
-    ## 68                                            semis après travail superficiel
-    ## 69                                                      Prairies et pâturages
-    ## 70                            mélange trèfles-graminées (prairie arificielle)
-    ## 71                                                                    Chanvre
-    ## 72                                                                 Orpin rose
-    ## 73                                                    sylviculture en général
-    ## 74                              grumes en forêt et sur les places de stockage
-    ## 75                                                                      forêt
-    ## 76                                                     pépinières forestières
-    ## 77                                                     pépinières forestières
-    ## 78                                                        domaine app. vignes
-    ## 79                                                                      vigne
-    ## 80                                                        vigne en production
-    ## 81                                                                jeune vigne
-    ## 82                                                        plantes médicinales
-    ## 83                                                                  valériane
-    ## 84                                                          digitale lanifère
+    ## 10                                                                      vigne
+    ## 11                                                        vigne en production
+    ## 12                                                                jeune vigne
+    ## 13                                                  grande culture en général
+    ## 14                                                                    Houblon
+    ## 15                                           betteraves à sucre et fourragère
+    ## 16                                                          Betterave à sucre
+    ## 17                                                       Betterave fourragère
+    ## 18                                                                  Tournesol
+    ## 19                                                              Sorgho commun
+    ## 20                                                                      Lupin
+    ## 21                                                                   Carthame
+    ## 22                                                            Roseau de Chine
+    ## 23                                                            pommes de terre
+    ## 24                              pommes de terre de consommation et fourragère
+    ## 25                               pommes de terre pour la production de plants
+    ## 26                                     Trèfles pour la production de semences
+    ## 27                                                                   féverole
+    ## 28                                                                      Kenaf
+    ## 29                                                          pois protéagineux
+    ## 30                                                                      Tabac
+    ## 31                                                                   Céréales
+    ## 32                                                                  Triticale
+    ## 33                                                        Triticale d'automne
+    ## 34                                                         Céréales d'automne
+    ## 35                                                              Blé d'automne
+    ## 36                                                             Orge d'automne
+    ## 37                                                           Seigle d'automne
+    ## 38                                                        Triticale d'automne
+    ## 39                                                                   Épeautre
+    ## 40                                                                 Amidonnier
+    ## 41                                                      Céréales de printemps
+    ## 42                                                           Blé de printemps
+    ## 43                                                          orge de printemps
+    ## 44                                                        Avoine de printemps
+    ## 45                                                                     Seigle
+    ## 46                                                           Seigle d'automne
+    ## 47                                                                        Blé
+    ## 48                                                                    Blé dur
+    ## 49                                                                   Épeautre
+    ## 50                                                                 Blé tendre
+    ## 51                                                           Blé de printemps
+    ## 52                                                              Blé d'automne
+    ## 53                                                                 Amidonnier
+    ## 54                                                                       Orge
+    ## 55                                                             Orge d'automne
+    ## 56                                                          orge de printemps
+    ## 57                                                                     Avoine
+    ## 58                                                        Avoine de printemps
+    ## 59                                                  Riz semis sur terrain sec
+    ## 60                                                                      pavot
+    ## 61                                                                        Lin
+    ## 62                                                                       Soja
+    ## 63                                                                       maïs
+    ## 64                                                                      Colza
+    ## 65                                                            Colza d'automne
+    ## 66                                                                     millet
+    ## 67                                   Graminées pour la production de semences
+    ## 68                                                                    Luzerne
+    ## 69                                                      techniques culturales
+    ## 70                                                         semis sous litière
+    ## 71                                            semis après travail superficiel
+    ## 72                                                      Prairies et pâturages
+    ## 73                            mélange trèfles-graminées (prairie arificielle)
+    ## 74                                                                    Chanvre
+    ## 75                                                                 Orpin rose
+    ## 76                                                    sylviculture en général
+    ## 77                              grumes en forêt et sur les places de stockage
+    ## 78                                                                      forêt
+    ## 79                                                     pépinières forestières
+    ## 80                                                     pépinières forestières
+    ## 81                                                        plantes médicinales
+    ## 82                                                                  valériane
+    ## 83                                                          digitale lanifère
+    ## 84                                                                    Agrumes
     ## 85                                            domaine non agricole en général
     ## 86  talus et bandes vertes le long des voies de communication (selon ORRChim)
     ## 87                                                                     friche
@@ -1597,133 +1592,132 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 225                                                    persil à grosse racine
     ## 226                                                                   carotte
     ## 227                                                                    céleri
-    ## 228                                                céleri-pomme pour bouillon
-    ## 229                                                            céleri-branche
-    ## 230                                                              céleri-pomme
-    ## 231                                                                    Panais
-    ## 232                                                             cucurbitacées
-    ## 233                                                                  pastèque
-    ## 234                                                                 concombre
-    ## 235                                                                cornichons
-    ## 236                                                        concombre nostrano
-    ## 237                                                        concombre de serre
-    ## 238                                                                    melons
-    ## 239                                           courges (écorce non comestible)
-    ## 240                                                      courges oléagineuses
-    ## 241                                                 courges à peau comestible
-    ## 242                                                                  pâtisson
-    ## 243                                                                 courgette
-    ## 244                                                                   rondini
-    ## 245                                           convolvulacées (Convolvulaceae)
-    ## 246                                                              Patate douce
-    ## 247                                                     composées (Asteracea)
-    ## 248                                                                 artichaut
-    ## 249                                                                    cardon
-    ## 250                                                                scorsonère
-    ## 251                                                               topinambour
-    ## 252                                        chicorée witloof (chicorée-endive)
-    ## 253                                                      salades (Asteraceae)
-    ## 254                                                              dent-de-lion
-    ## 255                                                           salades lactuca
-    ## 256                                                           laitues pommées
-    ## 257                                                             laitue pommée
-    ## 258                                             laitues à tondre (Asteraceae)
-    ## 259                                                           laitue à tondre
-    ## 260                                    chicorée pommée et chicorée à feuilles
-    ## 261                                         chicorée scarole, chicorée frisée
-    ## 262                                   types de radicchio/trévises et cicorino
-    ## 263                                                      lamiacées (Labiatae)
-    ## 264                                                          crosnes du japon
-    ## 265                                                       poacées (Gramineae)
-    ## 266                                                                maïs sucré
-    ## 267                                                                    herbes
-    ## 268                                                              fines herbes
-    ## 269                                                                   livèche
-    ## 270                                                                    Hysope
-    ## 271                                                                 coriandre
-    ## 272                                                                    origan
-    ## 273                                                                   romarin
-    ## 274                                                                    persil
-    ## 275                                                         Camomille romaine
-    ## 276                                                                  cerfeuil
-    ## 277                                                                    menthe
-    ## 278                                                                   basilic
-    ## 279                                                                 sarriette
-    ## 280                                                                marjolaine
-    ## 281                                                                      thym
-    ## 282                                                                     carvi
-    ## 283                                                        fenouil aromatique
-    ## 284                                                                     aneth
-    ## 285                                                                     sauge
-    ## 286                                                           Cerfeuil musqué
-    ## 287                                                                  estragon
-    ## 288                                                                   mélisse
-    ## 289                                                                ciboulette
-    ## 290                                                   fabacées (légumineuses)
-    ## 291                                                               pois chiche
-    ## 292                                                                  lentille
-    ## 293                                                                      fève
-    ## 294                                                                      pois
-    ## 295                                                          pois non écossés
-    ## 296                                                              pois écossés
-    ## 297                                                                  haricots
-    ## 298                                                          haricots écossés
-    ## 299                                                      haricots non écossés
-    ## 300                                                           haricot à rames
-    ## 301                                                              haricot nain
-    ## 302                                                 crucifères (Brassicaceae)
-    ## 303                                                       cresson de fontaine
-    ## 304                                                                     choux
-    ## 305                                  choux (développement de l'inflorescence)
-    ## 306                                                                chou-fleur
-    ## 307                                                                 romanesco
-    ## 308                                                                   brocoli
-    ## 309                                                          choux à feuilles
-    ## 310                                                                   pakchoi
-    ## 311                                                             chou moellier
-    ## 312                                                             chou de Chine
-    ## 313                                                            navet à tondre
-    ## 314                                                      chou frisé non pommé
-    ## 315                                                         chou de Bruxelles
-    ## 316                                                              choux pommés
-    ## 317                                                                   colrave
-    ## 318                                                         cresson de jardin
-    ## 319                                          laitues à tondre  (Brassicaceae)
-    ## 320                                                    radis de tous les mois
-    ## 321                                         rave de Brassica rapa et B. napus
-    ## 322                                                    rave de Brassica napus
-    ## 323                                                                  rutabaga
-    ## 324                                                     rave de Brassica rapa
-    ## 325                                                     Barbarée du printemps
-    ## 326                                                                radis long
-    ## 327                                               salades Asia (Brassicaceae)
-    ## 328                                                              cima di rapa
-    ## 329                                                                  roquette
-    ## 330                                                                   raifort
-    ## 331                                                                     choux
-    ## 332                                                                   jachère
-    ## 333                                                            actée à grappe
-    ## 334                                                  arboriculture en général
-    ## 335                                                           fruits à noyaux
-    ## 336                                                   prunier (pruneau/prune)
-    ## 337                                                         prunier (pruneau)
-    ## 338                                                           prunier (prune)
-    ## 339                                                        pêcher / nectarine
-    ## 340                                                                  cerisier
-    ## 341                                                                abricotier
-    ## 342                                                           fruits à pépins
-    ## 343                                                           poirier / nashi
-    ## 344                                                                   poirier
-    ## 345                                                                cognassier
-    ## 346                                                                   pommier
-    ## 347                                                           noix en général
-    ## 348                                                                      noix
-    ## 349                                                                     noyer
-    ## 350                                                                   olivier
-    ## 351                       Surfaces de promotion de la biodiversité en général
-    ## 352                                                       surfaces herbagères
-    ## 353                                                           terres ouvertes
-    ## 354                                        domaine app. prairies et paturages
+    ## 228                                                            céleri-branche
+    ## 229                                                              céleri-pomme
+    ## 230                                                                    Panais
+    ## 231                                                             cucurbitacées
+    ## 232                                                                  pastèque
+    ## 233                                                                 concombre
+    ## 234                                                                cornichons
+    ## 235                                                        concombre nostrano
+    ## 236                                                        concombre de serre
+    ## 237                                                                    melons
+    ## 238                                           courges (écorce non comestible)
+    ## 239                                                      courges oléagineuses
+    ## 240                                                 courges à peau comestible
+    ## 241                                                                  pâtisson
+    ## 242                                                                 courgette
+    ## 243                                                                   rondini
+    ## 244                                           convolvulacées (Convolvulaceae)
+    ## 245                                                              Patate douce
+    ## 246                                                     composées (Asteracea)
+    ## 247                                                                 artichaut
+    ## 248                                                                    cardon
+    ## 249                                                                scorsonère
+    ## 250                                                               topinambour
+    ## 251                                        chicorée witloof (chicorée-endive)
+    ## 252                                                      salades (Asteraceae)
+    ## 253                                                              dent-de-lion
+    ## 254                                                           salades lactuca
+    ## 255                                                           laitues pommées
+    ## 256                                                             laitue pommée
+    ## 257                                             laitues à tondre (Asteraceae)
+    ## 258                                                           laitue à tondre
+    ## 259                                    chicorée pommée et chicorée à feuilles
+    ## 260                                         chicorée scarole, chicorée frisée
+    ## 261                                   types de radicchio/trévises et cicorino
+    ## 262                                                      lamiacées (Labiatae)
+    ## 263                                                          crosnes du japon
+    ## 264                                                       poacées (Gramineae)
+    ## 265                                                                maïs sucré
+    ## 266                                                                    herbes
+    ## 267                                                              fines herbes
+    ## 268                                                                   livèche
+    ## 269                                                                    Hysope
+    ## 270                                                                 coriandre
+    ## 271                                                                    origan
+    ## 272                                                                   romarin
+    ## 273                                                                    persil
+    ## 274                                                         Camomille romaine
+    ## 275                                                                  cerfeuil
+    ## 276                                                                    menthe
+    ## 277                                                                   basilic
+    ## 278                                                                 sarriette
+    ## 279                                                                marjolaine
+    ## 280                                                                      thym
+    ## 281                                                                     carvi
+    ## 282                                                        fenouil aromatique
+    ## 283                                                                     aneth
+    ## 284                                                                     sauge
+    ## 285                                                           Cerfeuil musqué
+    ## 286                                                                  estragon
+    ## 287                                                                   mélisse
+    ## 288                                                                ciboulette
+    ## 289                                                   fabacées (légumineuses)
+    ## 290                                                               pois chiche
+    ## 291                                                                  lentille
+    ## 292                                                                      fève
+    ## 293                                                                      pois
+    ## 294                                                          pois non écossés
+    ## 295                                                              pois écossés
+    ## 296                                                                  haricots
+    ## 297                                                          haricots écossés
+    ## 298                                                      haricots non écossés
+    ## 299                                                           haricot à rames
+    ## 300                                                              haricot nain
+    ## 301                                                 crucifères (Brassicaceae)
+    ## 302                                                       cresson de fontaine
+    ## 303                                                                     choux
+    ## 304                                  choux (développement de l'inflorescence)
+    ## 305                                                                chou-fleur
+    ## 306                                                                 romanesco
+    ## 307                                                                   brocoli
+    ## 308                                                          choux à feuilles
+    ## 309                                                                   pakchoi
+    ## 310                                                             chou moellier
+    ## 311                                                             chou de Chine
+    ## 312                                                            navet à tondre
+    ## 313                                                      chou frisé non pommé
+    ## 314                                                         chou de Bruxelles
+    ## 315                                                              choux pommés
+    ## 316                                                                   colrave
+    ## 317                                                         cresson de jardin
+    ## 318                                          laitues à tondre  (Brassicaceae)
+    ## 319                                                    radis de tous les mois
+    ## 320                                         rave de Brassica rapa et B. napus
+    ## 321                                                    rave de Brassica napus
+    ## 322                                                                  rutabaga
+    ## 323                                                     rave de Brassica rapa
+    ## 324                                                     Barbarée du printemps
+    ## 325                                                                radis long
+    ## 326                                               salades Asia (Brassicaceae)
+    ## 327                                                              cima di rapa
+    ## 328                                                                  roquette
+    ## 329                                                                   raifort
+    ## 330                                                                     choux
+    ## 331                                                                   jachère
+    ## 332                                                            actée à grappe
+    ## 333                                                  arboriculture en général
+    ## 334                                                           fruits à noyaux
+    ## 335                                                   prunier (pruneau/prune)
+    ## 336                                                         prunier (pruneau)
+    ## 337                                                           prunier (prune)
+    ## 338                                                        pêcher / nectarine
+    ## 339                                                                  cerisier
+    ## 340                                                                abricotier
+    ## 341                                                           fruits à pépins
+    ## 342                                                           poirier / nashi
+    ## 343                                                                   poirier
+    ## 344                                                                cognassier
+    ## 345                                                                   pommier
+    ## 346                                                           noix en général
+    ## 347                                                                      noix
+    ## 348                                                                     noyer
+    ## 349                                                                   olivier
+    ## 350                       Surfaces de promotion de la biodiversité en général
+    ## 351                                                       surfaces herbagères
+    ## 352                                                           terres ouvertes
+    ## 353                                        domaine app. prairies et paturages
     ##                                                                             name_it
     ## 1                                                                                  
     ## 2                                                 Lager- und Produktionsräume allg.
@@ -1734,81 +1728,81 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 7                        Palette in legno, legno da imballaggio, legno non lavorato
     ## 8                                                        Locali di stoccaggio vuoti
     ## 9                                                                 Raccolto stoccato
-    ## 10                                                         Campicoltura in generale
-    ## 11                                                                          Luppolo
-    ## 12                                           Barbabietole da foraggio e da zucchero
-    ## 13                                                         Barbabietola da zucchero
-    ## 14                                                         Barbabietola da foraggio
-    ## 15                                                                         Girasole
-    ## 16                                                                            Sorgo
-    ## 17                                                                           Lupini
-    ## 18                                                                          Cartamo
-    ## 19                                                                         Miscanto
-    ## 20                                                                           Patate
-    ## 21                                                   Patate da tavola e da foraggio
-    ## 22                                          Patate per la produzione di tuberi-seme
-    ## 23                                           Trifoglio per la produzione di sementi
-    ## 24                                                                             Fava
-    ## 25                                                                            Kenaf
-    ## 26                                                                 Pisello proteico
-    ## 27                                                                          Tabacco
-    ## 28                                                                          Cereali
-    ## 29                                                                        Triticale
-    ## 30                                                              Triticale autunnale
-    ## 31                                                                Cereali autunnali
-    ## 32                                                               Frumento autunnale
-    ## 33                                                                   Orzo autunnale
-    ## 34                                                                 Segale autunnale
-    ## 35                                                              Triticale autunnale
-    ## 36                                                                           Spelta
-    ## 37                                                                            Farro
-    ## 38                                                              Cereali primaverili
-    ## 39                                                             Frumento primaverile
-    ## 40                                                                 Orzo primaverile
-    ## 41                                                                Avena primaverile
-    ## 42                                                                           Segale
-    ## 43                                                                 Segale autunnale
-    ## 44                                                                         Frumento
-    ## 45                                                                       Grano duro
-    ## 46                                                                           Spelta
-    ## 47                                                                     Grano tenero
-    ## 48                                                               Frumento autunnale
-    ## 49                                                             Frumento primaverile
-    ## 50                                                                            Farro
-    ## 51                                                                             Orzo
-    ## 52                                                                   Orzo autunnale
-    ## 53                                                                 Orzo primaverile
-    ## 54                                                                            Avena
-    ## 55                                                                Avena primaverile
-    ## 56                                                Riso seminato su terreno asciutto
-    ## 57                                                                         Papavero
-    ## 58                                                                             Lino
-    ## 59                                                                             Soia
-    ## 60                                                                             Mais
-    ## 61                                                                            colza
-    ## 62                                                                  Colza autunnale
-    ## 63                                                                           Miglio
-    ## 64                                          Graminacee per la produzione di sementi
-    ## 65                                                                      Erba medica
-    ## 66                                                          Tecnica di coltivazione
-    ## 67                                                                Semine a lattiera
-    ## 68                                                         Semine dopo la fresatura
-    ## 69                                                                  Prati e pascoli
-    ## 70                                 Miscela trifoglio-graminacee (prati artificiali)
-    ## 71                                                                           Canapa
-    ## 72                                                                   Rhodiola rosea
-    ## 73                                                         Selvicoltura in generale
-    ## 74                    Tronchi abbattuti nella foresta e presso piazzali di deposito
-    ## 75                                                                            Bosco
-    ## 76                                                                  Vivai forestali
-    ## 77                                                                  Vivai forestali
-    ## 78                                                                                 
-    ## 79                                                                             Vite
-    ## 80                                                               Vite in produzione
-    ## 81                                                                    Ceppi giovani
-    ## 82                                                                  erbe medicinali
-    ## 83                                                                        Valeriana
-    ## 84                                                                  Digitale lanata
+    ## 10                                                                             Vite
+    ## 11                                                               Vite in produzione
+    ## 12                                                                    Ceppi giovani
+    ## 13                                                         Campicoltura in generale
+    ## 14                                                                          Luppolo
+    ## 15                                           Barbabietole da foraggio e da zucchero
+    ## 16                                                         Barbabietola da zucchero
+    ## 17                                                         Barbabietola da foraggio
+    ## 18                                                                         Girasole
+    ## 19                                                                            Sorgo
+    ## 20                                                                           Lupini
+    ## 21                                                                          Cartamo
+    ## 22                                                                         Miscanto
+    ## 23                                                                           Patate
+    ## 24                                                   Patate da tavola e da foraggio
+    ## 25                                          Patate per la produzione di tuberi-seme
+    ## 26                                           Trifoglio per la produzione di sementi
+    ## 27                                                                             Fava
+    ## 28                                                                            Kenaf
+    ## 29                                                                 Pisello proteico
+    ## 30                                                                          Tabacco
+    ## 31                                                                          Cereali
+    ## 32                                                                        Triticale
+    ## 33                                                              Triticale autunnale
+    ## 34                                                                Cereali autunnali
+    ## 35                                                               Frumento autunnale
+    ## 36                                                                   Orzo autunnale
+    ## 37                                                                 Segale autunnale
+    ## 38                                                              Triticale autunnale
+    ## 39                                                                           Spelta
+    ## 40                                                                            Farro
+    ## 41                                                              Cereali primaverili
+    ## 42                                                             Frumento primaverile
+    ## 43                                                                 Orzo primaverile
+    ## 44                                                                Avena primaverile
+    ## 45                                                                           Segale
+    ## 46                                                                 Segale autunnale
+    ## 47                                                                         Frumento
+    ## 48                                                                       Grano duro
+    ## 49                                                                           Spelta
+    ## 50                                                                     Grano tenero
+    ## 51                                                             Frumento primaverile
+    ## 52                                                               Frumento autunnale
+    ## 53                                                                            Farro
+    ## 54                                                                             Orzo
+    ## 55                                                                   Orzo autunnale
+    ## 56                                                                 Orzo primaverile
+    ## 57                                                                            Avena
+    ## 58                                                                Avena primaverile
+    ## 59                                                Riso seminato su terreno asciutto
+    ## 60                                                                         Papavero
+    ## 61                                                                             Lino
+    ## 62                                                                             Soia
+    ## 63                                                                             Mais
+    ## 64                                                                            colza
+    ## 65                                                                  Colza autunnale
+    ## 66                                                                           Miglio
+    ## 67                                          Graminacee per la produzione di sementi
+    ## 68                                                                      Erba medica
+    ## 69                                                          Tecnica di coltivazione
+    ## 70                                                                Semine a lattiera
+    ## 71                                                         Semine dopo la fresatura
+    ## 72                                                                  Prati e pascoli
+    ## 73                                 Miscela trifoglio-graminacee (prati artificiali)
+    ## 74                                                                           Canapa
+    ## 75                                                                   Rhodiola rosea
+    ## 76                                                         Selvicoltura in generale
+    ## 77                    Tronchi abbattuti nella foresta e presso piazzali di deposito
+    ## 78                                                                            Bosco
+    ## 79                                                                  Vivai forestali
+    ## 80                                                                  Vivai forestali
+    ## 81                                                                  erbe medicinali
+    ## 82                                                                        Valeriana
+    ## 83                                                                  Digitale lanata
+    ## 84                                                                           Agrumi
     ## 85                                                Superfici non coltive in generale
     ## 86  Scarpate e strisce verdi lungo le vie di comunicazione (conformemente ORRPChim)
     ## 87                                                                  Terreno incolto
@@ -1952,130 +1946,129 @@ print(culture_tree, "culture_id", "name_fr", "name_it", limit = 800)
     ## 225                                                             Prezzemolo tuberoso
     ## 226                                                                          Carote
     ## 227                                                                          Sedano
-    ## 228                                                            Sedano da condimento
-    ## 229                                                                 Sedano da coste
-    ## 230                                                                     Sedano rapa
-    ## 231                                                                       Pastinaca
-    ## 232                                                                    Cucurbitacee
-    ## 233                                                                         Angurie
-    ## 234                                                                        Cetrioli
-    ## 235                                                           cetrioli per conserva
-    ## 236                                                               Cetriolo nostrano
-    ## 237                                                               Cetriolo olandese
-    ## 238                                                                          Meloni
-    ## 239                                                Zucche (buccia non commestibile)
-    ## 240                                                                   Zucca da olio
-    ## 241                                                  Zucche con buccia commestibile
-    ## 242                                                                        Patisson
-    ## 243                                                                        Zucchine
-    ## 244                                                                         Rondini
-    ## 245                                                                  Convolvulaceae
-    ## 246                                                                    Patata dolce
-    ## 247                                                           Composite (Asteracee)
-    ## 248                                                                        Carciofi
-    ## 249                                                                           Cardo
-    ## 250                                                                      Scorzonera
-    ## 251                                                                      Topinambur
-    ## 252                                                                   Cicoria belga
-    ## 253                                                            Insalate (Asteracee)
-    ## 254                                                                  Dente di leone
-    ## 255                                                     Insalate del genere Lactuca
-    ## 256                                                              Insalate cappuccio
-    ## 257                                                               Lattuga cappuccio
-    ## 258                                                   Insalate a foglie (Asteracee)
-    ## 259                                                               Lattuga da taglio
-    ## 260                                                     Indivia e cicoria da foglia
-    ## 261                                                                         Indivia
-    ## 262                                                    Tipi di radicchio e cicorino
-    ## 263                                                             Lamiacee (Labiatae)
-    ## 264                                                                        Tuberina
-    ## 265                                                            Poacee (Graminaceae)
-    ## 266                                                                      Mais dolce
-    ## 267                                                                            Erbe
-    ## 268                                                               Erbette da cucina
-    ## 269                                                                       Levistico
-    ## 270                                                                          Issopo
-    ## 271                                                                      Coriandolo
-    ## 272                                                                         origano
-    ## 273                                                                       Rosmarino
-    ## 274                                                                      Prezzemolo
-    ## 275                                                                Camomilla romana
-    ## 276                                                                       Cerfoglio
-    ## 277                                                                           Menta
-    ## 278                                                                        Basilico
-    ## 279                                                                     Santoreggia
-    ## 280                                                                      maggiorana
-    ## 281                                                                            Timo
-    ## 282                                                                           Carvi
-    ## 283                                                             Finocchio aromatico
-    ## 284                                                                           Aneto
-    ## 285                                                                          Salvia
-    ## 286                                                                    finocchiella
-    ## 287                                                                     Dragoncello
-    ## 288                                                                         Melissa
-    ## 289                                                                  Erba cipollina
-    ## 290                                                            Fabacee (Leguminose)
-    ## 291                                                                            cece
-    ## 292                                                                      Lenticchia
-    ## 293                                                                            Fave
-    ## 294                                                                         Piselli
-    ## 295                                                            Piselli con baccello
-    ## 296                                                          Piselli senza baccello
-    ## 297                                                                         Fagioli
-    ## 298                                                          Fagioli senza baccello
-    ## 299                                                            Fagioli con baccello
-    ## 300                                                              Fagiolo rampicante
-    ## 301                                                                    Fagiolo nano
-    ## 302                                                         Crocifere (Brassicacee)
-    ## 303                                                             Crescione acquatico
-    ## 304                                                                Specie di cavoli
-    ## 305                                                          Cavoli a infiorescenza
-    ## 306                                                                      Cavolfiore
-    ## 307                                                                       Romanesco
-    ## 308                                                                        Broccoli
-    ## 309                                                                Cavoli fogliacei
-    ## 310                                                                        Pak-Choi
-    ## 311                                                                  Cavolo fustoso
-    ## 312                                                                   Cavolo cinese
-    ## 313                                                         Cavoli / rape da taglio
-    ## 314                                                                    Cavolo piuma
-    ## 315                                                             Cavoli di Bruxelles
-    ## 316                                                                  Cavoli a testa
-    ## 317                                                                     Cavolo rapa
-    ## 318                                                                       Crescione
-    ## 319                                                 Insalate a foglie (Brassicacee)
-    ## 320                                                                       Ravanello
-    ## 321                                                Rapa di Brassica rapa e B. napus
-    ## 322                                                          Rapa di Brassica napus
-    ## 323                                                                   Cavolo navone
-    ## 324                                                           Rapa di Brassica rapa
-    ## 325                                                   Erba di Santa Barbara vernale
-    ## 326                                                                      Ramolaccio
-    ## 327                                                Insalate asiatiche (Brassicacee)
-    ## 328                                                                    Cima di rapa
-    ## 329                                                                          Rucola
-    ## 330                                                   Rafano rusticana / Ramolaccio
-    ## 331                                                                          Cavoli
-    ## 332                                                                         Maggese
-    ## 333                                                                 actaea racemosa
-    ## 334                                                       Frutticoltura in generale
-    ## 335                                                               Frutta a nocciolo
-    ## 336                                                                   Prugno/Susino
-    ## 337                                                                          Prugno
-    ## 338                                                                        Prugnolo
-    ## 339                                                                Pesco/pesco noce
-    ## 340                                                                        Ciliegio
-    ## 341                                                                       Albicocco
-    ## 342                                                               Frutta a granelli
-    ## 343                                                                    Pero / Nashi
-    ## 344                                                                            Pero
-    ## 345                                                                         Cotogno
-    ## 346                                                                            Melo
-    ## 347                                                               Frutta con guscio
-    ## 348                                                                            Noci
-    ## 349                                                                     Noce comune
-    ## 350                                                                           Olivo
-    ## 351                      Superfici per la promozione della biodiversità in generale
-    ## 352                                                             Superficie inerbita
-    ## 353                                                       Superficie coltiva aperta
-    ## 354
+    ## 228                                                                 Sedano da coste
+    ## 229                                                                     Sedano rapa
+    ## 230                                                                       Pastinaca
+    ## 231                                                                    Cucurbitacee
+    ## 232                                                                         Angurie
+    ## 233                                                                        Cetrioli
+    ## 234                                                           cetrioli per conserva
+    ## 235                                                               Cetriolo nostrano
+    ## 236                                                               Cetriolo olandese
+    ## 237                                                                          Meloni
+    ## 238                                                Zucche (buccia non commestibile)
+    ## 239                                                                   Zucca da olio
+    ## 240                                                  Zucche con buccia commestibile
+    ## 241                                                                        Patisson
+    ## 242                                                                        Zucchine
+    ## 243                                                                         Rondini
+    ## 244                                                                  Convolvulaceae
+    ## 245                                                                    Patata dolce
+    ## 246                                                           Composite (Asteracee)
+    ## 247                                                                        Carciofi
+    ## 248                                                                           Cardo
+    ## 249                                                                      Scorzonera
+    ## 250                                                                      Topinambur
+    ## 251                                                                   Cicoria belga
+    ## 252                                                            Insalate (Asteracee)
+    ## 253                                                                  Dente di leone
+    ## 254                                                     Insalate del genere Lactuca
+    ## 255                                                              Insalate cappuccio
+    ## 256                                                               Lattuga cappuccio
+    ## 257                                                   Insalate a foglie (Asteracee)
+    ## 258                                                               Lattuga da taglio
+    ## 259                                                     Indivia e cicoria da foglia
+    ## 260                                                                         Indivia
+    ## 261                                                    Tipi di radicchio e cicorino
+    ## 262                                                             Lamiacee (Labiatae)
+    ## 263                                                                        Tuberina
+    ## 264                                                            Poacee (Graminaceae)
+    ## 265                                                                      Mais dolce
+    ## 266                                                                            Erbe
+    ## 267                                                               Erbette da cucina
+    ## 268                                                                       Levistico
+    ## 269                                                                          Issopo
+    ## 270                                                                      Coriandolo
+    ## 271                                                                         origano
+    ## 272                                                                       Rosmarino
+    ## 273                                                                      Prezzemolo
+    ## 274                                                                Camomilla romana
+    ## 275                                                                       Cerfoglio
+    ## 276                                                                           Menta
+    ## 277                                                                        Basilico
+    ## 278                                                                     Santoreggia
+    ## 279                                                                      maggiorana
+    ## 280                                                                            Timo
+    ## 281                                                                           Carvi
+    ## 282                                                             Finocchio aromatico
+    ## 283                                                                           Aneto
+    ## 284                                                                          Salvia
+    ## 285                                                                    finocchiella
+    ## 286                                                                     Dragoncello
+    ## 287                                                                         Melissa
+    ## 288                                                                  Erba cipollina
+    ## 289                                                            Fabacee (Leguminose)
+    ## 290                                                                            cece
+    ## 291                                                                      Lenticchia
+    ## 292                                                                            Fave
+    ## 293                                                                         Piselli
+    ## 294                                                            Piselli con baccello
+    ## 295                                                          Piselli senza baccello
+    ## 296                                                                         Fagioli
+    ## 297                                                          Fagioli senza baccello
+    ## 298                                                            Fagioli con baccello
+    ## 299                                                              Fagiolo rampicante
+    ## 300                                                                    Fagiolo nano
+    ## 301                                                         Crocifere (Brassicacee)
+    ## 302                                                             Crescione acquatico
+    ## 303                                                                Specie di cavoli
+    ## 304                                                          Cavoli a infiorescenza
+    ## 305                                                                      Cavolfiore
+    ## 306                                                                       Romanesco
+    ## 307                                                                        Broccoli
+    ## 308                                                                Cavoli fogliacei
+    ## 309                                                                        Pak-Choi
+    ## 310                                                                  Cavolo fustoso
+    ## 311                                                                   Cavolo cinese
+    ## 312                                                         Cavoli / rape da taglio
+    ## 313                                                                    Cavolo piuma
+    ## 314                                                             Cavoli di Bruxelles
+    ## 315                                                                  Cavoli a testa
+    ## 316                                                                     Cavolo rapa
+    ## 317                                                                       Crescione
+    ## 318                                                 Insalate a foglie (Brassicacee)
+    ## 319                                                                       Ravanello
+    ## 320                                                Rapa di Brassica rapa e B. napus
+    ## 321                                                          Rapa di Brassica napus
+    ## 322                                                                   Cavolo navone
+    ## 323                                                           Rapa di Brassica rapa
+    ## 324                                                   Erba di Santa Barbara vernale
+    ## 325                                                                      Ramolaccio
+    ## 326                                                Insalate asiatiche (Brassicacee)
+    ## 327                                                                    Cima di rapa
+    ## 328                                                                          Rucola
+    ## 329                                                   Rafano rusticana / Ramolaccio
+    ## 330                                                                          Cavoli
+    ## 331                                                                         Maggese
+    ## 332                                                                 actaea racemosa
+    ## 333                                                       Frutticoltura in generale
+    ## 334                                                               Frutta a nocciolo
+    ## 335                                                                   Prugno/Susino
+    ## 336                                                                          Prugno
+    ## 337                                                                        Prugnolo
+    ## 338                                                                Pesco/pesco noce
+    ## 339                                                                        Ciliegio
+    ## 340                                                                       Albicocco
+    ## 341                                                               Frutta a granelli
+    ## 342                                                                    Pero / Nashi
+    ## 343                                                                            Pero
+    ## 344                                                                         Cotogno
+    ## 345                                                                            Melo
+    ## 346                                                               Frutta con guscio
+    ## 347                                                                            Noci
+    ## 348                                                                     Noce comune
+    ## 349                                                                           Olivo
+    ## 350                      Superfici per la promozione della biodiversità in generale
+    ## 351                                                             Superficie inerbita
+    ## 352                                                       Superficie coltiva aperta
+    ## 353

@@ -1,5 +1,14 @@
 # Changelog
 
+## version 2.0.7
+
+- Revise `resolve_cultures`. Now, it is not necessary any more to
+  specify a complete `srppp_dm` object in the `srppp` argument, but it
+  is sufficient to either include a `date` column or a `year` column in
+  the input dataset, or to give the year in the newly introduced
+  argument `year`. If neither `srppp` nor `year` are specified, the
+  mapping from the latest year present in `srppphist` is used.
+
 ## version 2.0.6
 
 - Trim trailing (and leading, if any) whitespace from product names

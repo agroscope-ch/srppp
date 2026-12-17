@@ -109,56 +109,56 @@ if (inherits(sr, "try-error")) {
 # Examples with two active substances
 actives_de <- c("Lambda-Cyhalothrin", "Deltamethrin")
 alternative_products(sr, actives_de)
-#> # A tibble: 989 × 5
+#> # A tibble: 896 × 5
 #>    application_area_de culture_de   pest_de                        n_wNbr n_pNbr
 #>    <chr>               <chr>        <chr>                           <int>  <int>
-#>  1 Beerenbau           Erdbeere     Erdbeer- oder Himbeerblütenst…     16      6
-#>  2 Beerenbau           Erdbeere     Thripse                            37     21
-#>  3 Beerenbau           Himbeere     Erdbeer- oder Himbeerblütenst…     11      3
-#>  4 Beerenbau           Himbeere     Himbeerkäfer                       11      3
+#>  1 Beerenbau           Erdbeere     Erdbeer- oder Himbeerblütenst…     11      5
+#>  2 Beerenbau           Erdbeere     Thripse                            32     20
+#>  3 Beerenbau           Himbeere     Erdbeer- oder Himbeerblütenst…      6      2
+#>  4 Beerenbau           Himbeere     Himbeerkäfer                        6      2
 #>  5 Feldbau             Ackerbohne   Erdraupen                           5      3
 #>  6 Feldbau             Eiweisserbse Erbsenblattrandkäfer                0      0
 #>  7 Feldbau             Eiweisserbse Erbsenwickler                       5      1
 #>  8 Feldbau             Eiweisserbse Erdraupen                           5      3
 #>  9 Feldbau             Emmer        Erdraupen                           5      3
 #> 10 Feldbau             Emmer        Gelbe Getreidehalmfliege            5      3
-#> # ℹ 979 more rows
+#> # ℹ 886 more rows
 alternative_products(sr, actives_de, resolve_cultures = FALSE)
-#> # A tibble: 527 × 5
+#> # A tibble: 456 × 5
 #>    application_area_de culture_de              pest_de             n_wNbr n_pNbr
 #>    <chr>               <chr>                   <chr>                <int>  <int>
-#>  1 Beerenbau           Erdbeere                Erdbeer- oder Himb…     16      6
-#>  2 Beerenbau           Erdbeere                Thripse                 32     16
-#>  3 Beerenbau           Himbeere                Erdbeer- oder Himb…     11      3
-#>  4 Beerenbau           Himbeere                Himbeerkäfer            11      3
+#>  1 Beerenbau           Erdbeere                Erdbeer- oder Himb…     11      5
+#>  2 Beerenbau           Erdbeere                Thripse                 27     15
+#>  3 Beerenbau           Himbeere                Erdbeer- oder Himb…      6      2
+#>  4 Beerenbau           Himbeere                Himbeerkäfer             6      2
 #>  5 Feldbau             Ackerbohne              Erdraupen                5      3
 #>  6 Feldbau             Eiweisserbse            Erbsenblattrandkäf…      0      0
 #>  7 Feldbau             Eiweisserbse            Erbsenwickler            5      1
 #>  8 Feldbau             Eiweisserbse            Erdraupen                5      3
 #>  9 Feldbau             Futter- und Zuckerrüben Blattläuse (Röhren…      7      2
 #> 10 Feldbau             Futter- und Zuckerrüben Erdraupen                5      3
-#> # ℹ 517 more rows
+#> # ℹ 446 more rows
 alternative_products(sr, actives_de, missing = TRUE)
-#> # A tibble: 123 × 3
-#>    application_area_de culture_de                       pest_de              
-#>    <chr>               <chr>                            <chr>                
-#>  1 Feldbau             Eiweisserbse                     Erbsenblattrandkäfer 
-#>  2 Feldbau             Zuckerrübe                       Rübenfliege          
-#>  3 Feldbau             Futterrübe                       Rübenfliege          
-#>  4 Feldbau             Lagerhallen, Mühlen, Silogebäude Vorratsschädlinge    
-#>  5 Feldbau             Mais                             Fritfliege           
-#>  6 Feldbau             Sojabohne                        Distelfalter         
-#>  7 Gemüsebau           Asia-Salate (Brassicaceae)       Kohldrehherzgallmücke
-#>  8 Gemüsebau           Asia-Salate (Brassicaceae)       Kohlschabe           
-#>  9 Gemüsebau           Baby-Leaf (Brassicaceae)         Kohldrehherzgallmücke
-#> 10 Gemüsebau           Baby-Leaf (Brassicaceae)         Kohlschabe           
-#> # ℹ 113 more rows
+#> # A tibble: 103 × 3
+#>    application_area_de culture_de                       pest_de             
+#>    <chr>               <chr>                            <chr>               
+#>  1 Feldbau             Eiweisserbse                     Erbsenblattrandkäfer
+#>  2 Feldbau             Zuckerrübe                       Rübenfliege         
+#>  3 Feldbau             Futterrübe                       Rübenfliege         
+#>  4 Feldbau             Lagerhallen, Mühlen, Silogebäude Vorratsschädlinge   
+#>  5 Feldbau             Mais                             Fritfliege          
+#>  6 Feldbau             Sojabohne                        Distelfalter        
+#>  7 Gemüsebau           Bohnen ohne Hülsen               Erbsenblattrandkäfer
+#>  8 Gemüsebau           Stangenbohne                     Erbsenblattrandkäfer
+#>  9 Gemüsebau           Buschbohne                       Erbsenblattrandkäfer
+#> 10 Gemüsebau           Bohnen ohne Hülsen               Leguminosenzünsler  
+#> # ℹ 93 more rows
 alternative_products(sr, actives_de, details = TRUE)
-#> # A tibble: 42,257 × 7
+#> # A tibble: 29,153 × 7
 #>    application_area_de culture_de pest_de                pNbr wNbr  use_nr type 
 #>    <chr>               <chr>      <chr>                 <int> <chr>  <int> <chr>
-#>  1 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491      12 PEST…
-#>  2 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491…     12 PEST…
+#>  1 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491       1 PEST…
+#>  2 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491…      1 PEST…
 #>  3 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020      71 PEST…
 #>  4 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020…     71 PEST…
 #>  5 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020…     71 PEST…
@@ -166,47 +166,47 @@ alternative_products(sr, actives_de, details = TRUE)
 #>  7 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8464 7133…     30 PEST…
 #>  8 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8464 7133…     30 PEST…
 #>  9 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8800 7106       7 PEST…
-#> 10 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  9058 7333      15 PEST…
-#> # ℹ 42,247 more rows
+#> 10 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  9680 7609      17 PEST…
+#> # ℹ 29,143 more rows
 alternative_products(sr, actives_de, list = TRUE)
 #> $`No alternative`
-#> # A tibble: 123 × 3
-#>    application_area_de culture_de                       pest_de              
-#>    <chr>               <chr>                            <chr>                
-#>  1 Feldbau             Eiweisserbse                     Erbsenblattrandkäfer 
-#>  2 Feldbau             Zuckerrübe                       Rübenfliege          
-#>  3 Feldbau             Futterrübe                       Rübenfliege          
-#>  4 Feldbau             Lagerhallen, Mühlen, Silogebäude Vorratsschädlinge    
-#>  5 Feldbau             Mais                             Fritfliege           
-#>  6 Feldbau             Sojabohne                        Distelfalter         
-#>  7 Gemüsebau           Asia-Salate (Brassicaceae)       Kohldrehherzgallmücke
-#>  8 Gemüsebau           Asia-Salate (Brassicaceae)       Kohlschabe           
-#>  9 Gemüsebau           Baby-Leaf (Brassicaceae)         Kohldrehherzgallmücke
-#> 10 Gemüsebau           Baby-Leaf (Brassicaceae)         Kohlschabe           
-#> # ℹ 113 more rows
+#> # A tibble: 103 × 3
+#>    application_area_de culture_de                       pest_de             
+#>    <chr>               <chr>                            <chr>               
+#>  1 Feldbau             Eiweisserbse                     Erbsenblattrandkäfer
+#>  2 Feldbau             Zuckerrübe                       Rübenfliege         
+#>  3 Feldbau             Futterrübe                       Rübenfliege         
+#>  4 Feldbau             Lagerhallen, Mühlen, Silogebäude Vorratsschädlinge   
+#>  5 Feldbau             Mais                             Fritfliege          
+#>  6 Feldbau             Sojabohne                        Distelfalter        
+#>  7 Gemüsebau           Bohnen ohne Hülsen               Erbsenblattrandkäfer
+#>  8 Gemüsebau           Stangenbohne                     Erbsenblattrandkäfer
+#>  9 Gemüsebau           Buschbohne                       Erbsenblattrandkäfer
+#> 10 Gemüsebau           Bohnen ohne Hülsen               Leguminosenzünsler  
+#> # ℹ 93 more rows
 #> 
 #> $`Number of alternatives`
-#> # A tibble: 989 × 5
+#> # A tibble: 896 × 5
 #>    application_area_de culture_de   pest_de                        n_wNbr n_pNbr
 #>    <chr>               <chr>        <chr>                           <int>  <int>
-#>  1 Beerenbau           Erdbeere     Erdbeer- oder Himbeerblütenst…     16      6
-#>  2 Beerenbau           Erdbeere     Thripse                            37     21
-#>  3 Beerenbau           Himbeere     Erdbeer- oder Himbeerblütenst…     11      3
-#>  4 Beerenbau           Himbeere     Himbeerkäfer                       11      3
+#>  1 Beerenbau           Erdbeere     Erdbeer- oder Himbeerblütenst…     11      5
+#>  2 Beerenbau           Erdbeere     Thripse                            32     20
+#>  3 Beerenbau           Himbeere     Erdbeer- oder Himbeerblütenst…      6      2
+#>  4 Beerenbau           Himbeere     Himbeerkäfer                        6      2
 #>  5 Feldbau             Ackerbohne   Erdraupen                           5      3
 #>  6 Feldbau             Eiweisserbse Erbsenblattrandkäfer                0      0
 #>  7 Feldbau             Eiweisserbse Erbsenwickler                       5      1
 #>  8 Feldbau             Eiweisserbse Erdraupen                           5      3
 #>  9 Feldbau             Emmer        Erdraupen                           5      3
 #> 10 Feldbau             Emmer        Gelbe Getreidehalmfliege            5      3
-#> # ℹ 979 more rows
+#> # ℹ 886 more rows
 #> 
 #> $`Alternative uses`
-#> # A tibble: 42,257 × 7
+#> # A tibble: 29,153 × 7
 #>    application_area_de culture_de pest_de                pNbr wNbr  use_nr type 
 #>    <chr>               <chr>      <chr>                 <int> <chr>  <int> <chr>
-#>  1 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491      12 PEST…
-#>  2 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491…     12 PEST…
+#>  1 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491       1 PEST…
+#>  2 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  4568 4491…      1 PEST…
 #>  3 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020      71 PEST…
 #>  4 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020…     71 PEST…
 #>  5 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  7036 6020…     71 PEST…
@@ -214,8 +214,8 @@ alternative_products(sr, actives_de, list = TRUE)
 #>  7 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8464 7133…     30 PEST…
 #>  8 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8464 7133…     30 PEST…
 #>  9 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  8800 7106       7 PEST…
-#> 10 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  9058 7333      15 PEST…
-#> # ℹ 42,247 more rows
+#> 10 Beerenbau           Erdbeere   Erdbeer- oder Himbee…  9680 7609      17 PEST…
+#> # ℹ 29,143 more rows
 #> 
 
 # Examples resolving cultures
@@ -234,16 +234,16 @@ alternative_products(sr, actives_de, resolve_cultures = FALSE, list = TRUE)
 #> 1 Obstbau             Birne / Nashi Birnblattsauger                 38     23
 #> 2 Obstbau             Kernobst      Apfelwickler                    17     13
 #> 3 Obstbau             Kernobst      Eulenraupen (blattfressend)      0      0
-#> 4 Obstbau             Kernobst      Frostspanner                    40     16
+#> 4 Obstbau             Kernobst      Frostspanner                    39     15
 #> 5 Obstbau             Kernobst      Schalenwickler                  22      9
 #> 
 #> $`Alternative uses`
-#> # A tibble: 123 × 7
+#> # A tibble: 122 × 7
 #>    application_area_de culture_de    pest_de          pNbr wNbr   use_nr type   
 #>    <chr>               <chr>         <chr>           <int> <chr>   <int> <chr>  
-#>  1 Obstbau             Birne / Nashi Birnblattsauger  7051 6098       19 PEST_F…
-#>  2 Obstbau             Birne / Nashi Birnblattsauger  7051 6098-1     19 PEST_F…
-#>  3 Obstbau             Birne / Nashi Birnblattsauger  7051 6098-2     19 PEST_F…
+#>  1 Obstbau             Birne / Nashi Birnblattsauger  7051 6098       40 PEST_F…
+#>  2 Obstbau             Birne / Nashi Birnblattsauger  7051 6098-1     40 PEST_F…
+#>  3 Obstbau             Birne / Nashi Birnblattsauger  7051 6098-2     40 PEST_F…
 #>  4 Obstbau             Birne / Nashi Birnblattsauger  7169 6148        1 PEST_P…
 #>  5 Obstbau             Birne / Nashi Birnblattsauger  7291 6107        4 PEST_F…
 #>  6 Obstbau             Birne / Nashi Birnblattsauger  7291 6107-1      4 PEST_F…
@@ -251,7 +251,7 @@ alternative_products(sr, actives_de, resolve_cultures = FALSE, list = TRUE)
 #>  8 Obstbau             Birne / Nashi Birnblattsauger  7291 6107-3      4 PEST_F…
 #>  9 Obstbau             Birne / Nashi Birnblattsauger  7441 6382       10 PEST_F…
 #> 10 Obstbau             Birne / Nashi Birnblattsauger  7511 6432        2 PEST_F…
-#> # ℹ 113 more rows
+#> # ℹ 112 more rows
 #> 
 alternative_products(sr, actives_de, resolve_cultures = TRUE, list = TRUE)
 #> $`No alternative`
@@ -268,25 +268,25 @@ alternative_products(sr, actives_de, resolve_cultures = TRUE, list = TRUE)
 #>    <chr>               <chr>      <chr>                        <int>  <int>
 #>  1 Obstbau             Apfel      Apfelwickler                    41     27
 #>  2 Obstbau             Apfel      Eulenraupen (blattfressend)      0      0
-#>  3 Obstbau             Apfel      Frostspanner                    62     26
+#>  3 Obstbau             Apfel      Frostspanner                    61     25
 #>  4 Obstbau             Apfel      Schalenwickler                  29     12
 #>  5 Obstbau             Birne      Apfelwickler                    40     26
 #>  6 Obstbau             Birne      Birnblattsauger                 39     24
 #>  7 Obstbau             Birne      Eulenraupen (blattfressend)      0      0
-#>  8 Obstbau             Birne      Frostspanner                    62     26
+#>  8 Obstbau             Birne      Frostspanner                    61     25
 #>  9 Obstbau             Birne      Schalenwickler                  29     12
 #> 10 Obstbau             Quitte     Apfelwickler                    32     22
 #> 11 Obstbau             Quitte     Eulenraupen (blattfressend)      0      0
-#> 12 Obstbau             Quitte     Frostspanner                    56     24
+#> 12 Obstbau             Quitte     Frostspanner                    55     23
 #> 13 Obstbau             Quitte     Schalenwickler                  23     10
 #> 
 #> $`Alternative uses`
-#> # A tibble: 438 × 7
+#> # A tibble: 435 × 7
 #>    application_area_de culture_de pest_de          pNbr wNbr   use_nr type      
 #>    <chr>               <chr>      <chr>           <int> <chr>   <int> <chr>     
-#>  1 Obstbau             Birne      Birnblattsauger  7051 6098       19 PEST_FULL…
-#>  2 Obstbau             Birne      Birnblattsauger  7051 6098-1     19 PEST_FULL…
-#>  3 Obstbau             Birne      Birnblattsauger  7051 6098-2     19 PEST_FULL…
+#>  1 Obstbau             Birne      Birnblattsauger  7051 6098       40 PEST_FULL…
+#>  2 Obstbau             Birne      Birnblattsauger  7051 6098-1     40 PEST_FULL…
+#>  3 Obstbau             Birne      Birnblattsauger  7051 6098-2     40 PEST_FULL…
 #>  4 Obstbau             Birne      Birnblattsauger  7169 6148        1 PEST_PART…
 #>  5 Obstbau             Birne      Birnblattsauger  7291 6107        4 PEST_FULL…
 #>  6 Obstbau             Birne      Birnblattsauger  7291 6107-1      4 PEST_FULL…
@@ -294,7 +294,7 @@ alternative_products(sr, actives_de, resolve_cultures = TRUE, list = TRUE)
 #>  8 Obstbau             Birne      Birnblattsauger  7291 6107-3      4 PEST_FULL…
 #>  9 Obstbau             Birne      Birnblattsauger  7441 6382       10 PEST_FULL…
 #> 10 Obstbau             Birne      Birnblattsauger  7511 6432        2 PEST_FULL…
-#> # ℹ 428 more rows
+#> # ℹ 425 more rows
 #> 
 
 actives_de <- c("Schalenwicklergranulose-Virus")
@@ -360,20 +360,20 @@ alternative_products(sr, actives_de, resolve_cultures = FALSE, list = TRUE)
 #> # ℹ 20 more rows
 #> 
 #> $`Alternative uses`
-#> # A tibble: 290 × 7
+#> # A tibble: 279 × 7
 #>    application_area_de culture_de   pest_de        pNbr wNbr   use_nr type      
 #>    <chr>               <chr>        <chr>         <int> <chr>   <int> <chr>     
-#>  1 Feldbau             Eiweisserbse Erbsenwickler  7051 6098       26 PEST_FULL…
-#>  2 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-1     26 PEST_FULL…
-#>  3 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-2     26 PEST_FULL…
+#>  1 Feldbau             Eiweisserbse Erbsenwickler  7051 6098       47 PEST_FULL…
+#>  2 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-1     47 PEST_FULL…
+#>  3 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-2     47 PEST_FULL…
 #>  4 Feldbau             Eiweisserbse Erbsenwickler  7441 6382        1 PEST_FULL…
 #>  5 Feldbau             Eiweisserbse Erbsenwickler  7522 6381       16 PEST_FULL…
 #>  6 Feldbau             Eiweisserbse Erbsenwickler  7522 6381-1     16 PEST_FULL…
-#>  7 Feldbau             Eiweisserbse Erbsenwickler  8580 6998       27 PEST_FULL…
+#>  7 Feldbau             Eiweisserbse Erbsenwickler  8580 6998       28 PEST_FULL…
 #>  8 Feldbau             Eiweisserbse Erbsenwickler  8711 7226        8 PEST_FULL…
-#>  9 Feldbau             Eiweisserbse Erbsenwickler  9326 7410       14 PEST_FULL…
-#> 10 Feldbau             Eiweisserbse Erbsenwickler  9326 7410-1     14 PEST_FULL…
-#> # ℹ 280 more rows
+#>  9 Feldbau             Eiweisserbse Erbsenwickler  9326 7410       27 PEST_FULL…
+#> 10 Feldbau             Eiweisserbse Erbsenwickler  9326 7410-1     27 PEST_FULL…
+#> # ℹ 269 more rows
 #> 
 alternative_products(sr, actives_de, resolve_cultures = TRUE, list = TRUE)
 #> $`No alternative`
@@ -390,37 +390,37 @@ alternative_products(sr, actives_de, resolve_cultures = TRUE, list = TRUE)
 #>    <chr>               <chr>         <chr>                        <int>  <int>
 #>  1 Feldbau             Eiweisserbse  Erbsenwickler                   13      7
 #>  2 Feldbau             Eiweisserbse  Eulenraupen (blattfressend)      0      0
-#>  3 Gemüsebau           Blumenkohl    Eulenraupen (blattfressend)     57     27
-#>  4 Gemüsebau           Blumenkohl    Kohlschabe                      50     24
-#>  5 Gemüsebau           Blumenkohl    Weisslinge                      70     30
-#>  6 Gemüsebau           Broccoli      Eulenraupen (blattfressend)     57     27
-#>  7 Gemüsebau           Broccoli      Kohlschabe                      50     24
-#>  8 Gemüsebau           Broccoli      Weisslinge                      70     30
-#>  9 Gemüsebau           Cherrytomaten Tomatenminiermotte              35     13
-#> 10 Gemüsebau           Chinakohl     Eulenraupen (blattfressend)     57     27
+#>  3 Gemüsebau           Blumenkohl    Eulenraupen (blattfressend)     41     21
+#>  4 Gemüsebau           Blumenkohl    Kohlschabe                      34     18
+#>  5 Gemüsebau           Blumenkohl    Weisslinge                      51     23
+#>  6 Gemüsebau           Broccoli      Eulenraupen (blattfressend)     41     21
+#>  7 Gemüsebau           Broccoli      Kohlschabe                      34     18
+#>  8 Gemüsebau           Broccoli      Weisslinge                      51     23
+#>  9 Gemüsebau           Cherrytomaten Tomatenminiermotte              30     12
+#> 10 Gemüsebau           Chinakohl     Eulenraupen (blattfressend)     41     21
 #> # ℹ 58 more rows
 #> 
 #> $`Alternative uses`
-#> # A tibble: 2,623 × 7
+#> # A tibble: 2,057 × 7
 #>    application_area_de culture_de   pest_de        pNbr wNbr   use_nr type      
 #>    <chr>               <chr>        <chr>         <int> <chr>   <int> <chr>     
-#>  1 Feldbau             Eiweisserbse Erbsenwickler  7051 6098       26 PEST_FULL…
-#>  2 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-1     26 PEST_FULL…
-#>  3 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-2     26 PEST_FULL…
+#>  1 Feldbau             Eiweisserbse Erbsenwickler  7051 6098       47 PEST_FULL…
+#>  2 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-1     47 PEST_FULL…
+#>  3 Feldbau             Eiweisserbse Erbsenwickler  7051 6098-2     47 PEST_FULL…
 #>  4 Feldbau             Eiweisserbse Erbsenwickler  7441 6382        1 PEST_FULL…
 #>  5 Feldbau             Eiweisserbse Erbsenwickler  7522 6381       16 PEST_FULL…
 #>  6 Feldbau             Eiweisserbse Erbsenwickler  7522 6381-1     16 PEST_FULL…
-#>  7 Feldbau             Eiweisserbse Erbsenwickler  8580 6998       27 PEST_FULL…
+#>  7 Feldbau             Eiweisserbse Erbsenwickler  8580 6998       28 PEST_FULL…
 #>  8 Feldbau             Eiweisserbse Erbsenwickler  8711 7226        8 PEST_FULL…
-#>  9 Feldbau             Eiweisserbse Erbsenwickler  9326 7410       14 PEST_FULL…
-#> 10 Feldbau             Eiweisserbse Erbsenwickler  9326 7410-1     14 PEST_FULL…
-#> # ℹ 2,613 more rows
+#>  9 Feldbau             Eiweisserbse Erbsenwickler  9326 7410       27 PEST_FULL…
+#> 10 Feldbau             Eiweisserbse Erbsenwickler  9326 7410-1     27 PEST_FULL…
+#> # ℹ 2,047 more rows
 #> 
 
 # Example in Italian
 actives_it <- c("Lambda-Cialotrina", "Deltametrina")
 alternative_products(sr, actives_it, lang = "it", resolve_cultures = FALSE)
-#> # A tibble: 527 × 5
+#> # A tibble: 456 × 5
 #>    application_area_it culture_it                          pest_it n_wNbr n_pNbr
 #>    <chr>               <chr>                               <chr>    <int>  <int>
 #>  1 Campicoltura        Barbabietola da zucchero            Altich…      0      0
@@ -433,6 +433,6 @@ alternative_products(sr, actives_it, lang = "it", resolve_cultures = FALSE)
 #>  8 Campicoltura        Cartamo                             Nottue…      5      3
 #>  9 Campicoltura        Cereali                             Afidi …      0      0
 #> 10 Campicoltura        Cereali                             Clorop…      5      3
-#> # ℹ 517 more rows
+#> # ℹ 446 more rows
 # }
 ```

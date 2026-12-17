@@ -138,9 +138,12 @@ if (inherits(sr, "try-error")) {
 }
 
 dm_examine_constraints(sr)
-#> ! Unsatisfied constraints:
-#> • Table `parallel_imports`: foreign key `pNbr` into table `pNbrs`: values of `parallel_imports$pNbr` not in `pNbrs$pNbr`: 7738 (5), 8332 (1)
+#> ℹ All constraints satisfied.
 dm_draw(sr)
+
+
+
+
 %0
 
 
@@ -273,7 +276,7 @@ boxer_uses |>
 sr$obligations |>
   filter(varying_effect) |>
   select(pNbr, use_nr, code, obligation_de)
-#> # A tibble: 198 × 4
+#> # A tibble: 199 × 4
 #>     pNbr use_nr code  obligation_de                                             
 #>    <int>  <int> <chr> <chr>                                                     
 #>  1  4683      1 9299  Die Wirkungseffizienz der Nützlinge kann je nach Pflanzen…
@@ -286,6 +289,6 @@ sr$obligations |>
 #>  8  4751      3 9299  Die Wirkungseffizienz der Nützlinge kann je nach Pflanzen…
 #>  9  4751      4 9299  Die Wirkungseffizienz der Nützlinge kann je nach Pflanzen…
 #> 10  4751      5 9299  Die Wirkungseffizienz der Nützlinge kann je nach Pflanzen…
-#> # ℹ 188 more rows
+#> # ℹ 189 more rows
 
 ```

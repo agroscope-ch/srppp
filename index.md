@@ -35,7 +35,16 @@ install.packages("srppp")
 
 ``` R
 install.packages("srppp",
-  repos = c("https://agroscope-ch.r-universe.dev", "https://cran.r-project.org"))
+  repos = c("https://agroscope-ch.r-universe.dev", "https://cynkra.r-universe.dev", "https://cran.r-project.org"))
+```
+
+In case you wonder how to install a version \<= 1.0.11 of the
+`DiagrammeR` package (we list this as “Suggests:” in the DESCRIPTION),
+with `pak` installed it is as easy as
+
+``` r
+
+pak::pak("rich-iannone/DiagrammeR@v1.0.11")
 ```
 
 ## Documentation
